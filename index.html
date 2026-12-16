@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpportunityHub – Your next opportunity starts here</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000;--surface:#0a0c0a;--line:#1d221d;--line2:#2c332c;--text:#f4f6f2;--muted:#8d968b;
+  --green:#39ff6a;--green-ink:#03150a;--yellow:#ffe14d;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Onest",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:dark;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;min-height:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+
+/* nav */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(0,0,0,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(0,0,0,.9);backdrop-filter:blur(12px);z-index:10}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:800 23px/1 var(--display);letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
+.logo svg{display:block}
+.links{display:flex;gap:32px;font-size:15px;color:var(--muted);font-weight:500}
+.links a:hover{color:var(--text)}
+.actions{display:flex;align-items:center;gap:22px;font-size:15px;font-weight:500}
+/* Keep the wordmark separate from the square company marks used in listing cards. */
+nav .logo{width:auto;height:auto;min-width:0;padding:0;border:0;border-radius:0;background:none;display:flex;flex:none;white-space:nowrap}
+.mobile-menu-btn,.mobile-links{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border-radius:6px;background:var(--green);color:var(--green-ink);font:600 15px var(--body);border:0;cursor:pointer;transition:background .15s}
+.btn:hover{background:#7dffa0}
+
+/* hero */
+.hero{padding:88px 0 72px;display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:48px;align-items:start}
+h1{font:800 clamp(48px,8.2vw,118px)/.94 var(--display);letter-spacing:-.05em;margin:0;text-wrap:balance}
+h1 span{color:var(--green)}
+.lede{font-size:19px;color:var(--muted);max-width:32em;margin:32px 0 0}
+.ladder{width:100%;height:auto;display:block;margin-top:6px}
+.ladder .rail{stroke:var(--line2);stroke-width:2}
+.ladder .rung{stroke:var(--line2);stroke-width:2;transform-box:fill-box;transform-origin:left center;animation:climb .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*70ms)}
+.ladder .rung.on{stroke:var(--green);stroke-width:3}
+.ladder .you{fill:var(--yellow)}
+@keyframes climb{from{opacity:0;transform:scaleX(.2)}to{opacity:1;transform:none}}
+
+/* search */
+.finder{margin-top:56px}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:0 0 12px;color:var(--muted);font:600 16px var(--body);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--text);border-color:var(--green)}
+.search{display:grid;grid-template-columns:1.5fr 1fr .8fr auto;margin-top:20px;background:var(--surface);border:1px solid var(--line2);border-radius:8px;transition:border-color .15s}
+.search:focus-within{border-color:var(--green)}
+.field{display:block;padding:14px 20px 12px;border-right:1px solid var(--line);min-width:0}
+.field small{display:block;font-size:12.5px;color:var(--muted);line-height:1.3;margin-bottom:2px}
+.field input,.field select{width:100%;background:none;border:0;color:var(--text);font:500 17px/1.5 var(--body);padding:0;appearance:none;-webkit-appearance:none}
+.field input:focus,.field select:focus{outline:0}
+.field input::placeholder{color:#566056}
+.field select option{background:#0a0c0a}
+.search .btn{height:auto;margin:6px;padding:0 34px;font-size:16px}
+.popular{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:18px;font-size:14.5px;color:var(--muted)}
+.popular button{background:none;border:0;padding:0;font:500 14.5px var(--body);color:var(--text);cursor:pointer;border-bottom:1px solid var(--line2)}
+.popular button:hover{border-color:var(--green);color:var(--green)}
+.popular i{font-style:normal;color:var(--muted);margin-left:6px}
+
+/* roles table */
+.latest{padding-bottom:96px}
+.latest h2{font:700 15px var(--body);color:var(--muted);margin:0 0 12px;display:flex;justify-content:space-between}
+.latest h2 a{color:var(--green)}
+.row{display:grid;grid-template-columns:40px minmax(0,2.2fr) 1.1fr 1fr 1fr 1fr;gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--line);font-size:15px}
+.row:last-child{border-bottom:1px solid var(--line)}
+.mark{width:40px;height:40px;border-radius:4px;background:#111611;color:var(--green);display:grid;place-items:center;font:800 17px var(--display)}
+.row h3{font:700 17px/1.3 var(--display);letter-spacing:-.01em;margin:0}
+.row p{margin:0;color:var(--muted);font-size:14px}
+.row .m{color:var(--muted)}
+.row .pay{font-weight:600}
+.new{margin-left:8px;padding:1px 7px;border-radius:3px;background:var(--yellow);color:#211b00;font:600 12px/1.6 var(--body);vertical-align:2px}
+.soon{color:var(--yellow)}
+
+/* stats */
+.stats{border-top:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{padding:56px 0 56px 32px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font:800 clamp(38px,4.6vw,60px)/1 var(--display);letter-spacing:-.04em}
+.stat:nth-child(2) b{color:var(--yellow)}
+.stat span{color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .ladder{display:none}
+  .links{display:none}
+  nav{position:relative}
+  .mobile-menu-btn{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 12px;background:var(--surface);border:1px solid var(--line2);border-radius:6px;color:var(--text);font:600 14px var(--body);cursor:pointer}
+  .mobile-menu-btn[aria-expanded="true"]{border-color:var(--green);color:var(--green)}
+  .mobile-links:not([hidden]){position:absolute;display:grid;gap:2px;top:calc(100% + 8px);right:20px;z-index:30;min-width:190px;padding:8px;background:var(--surface);border:1px solid var(--line2);border-radius:8px;box-shadow:0 14px 36px rgba(0,0,0,.45)}
+  .mobile-links a{padding:10px 12px;border-radius:5px;color:var(--muted);font-size:14px}
+  .mobile-links a:hover,.mobile-links a:focus-visible{background:#151b15;color:var(--text)}
+  .search{grid-template-columns:1fr 1fr}
+  .field:nth-child(2){border-right:0}
+  .field:nth-child(1),.field:nth-child(2){border-bottom:1px solid var(--line)}
+  .field:nth-child(3){border-right:0}
+  .search .btn{height:48px;grid-column:1/-1;margin:6px}
+  .row{grid-template-columns:40px 1fr auto}
+  .row .loc,.row .type{display:none}
+  .row .dl{grid-column:2/-1;margin-top:-10px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 20px}
+  .hero{padding:56px 0 48px}
+  .actions .dlink,.actions .lo{display:none}
+  .search{grid-template-columns:1fr}
+  .field{border-right:0;border-bottom:1px solid var(--line)}
+  .stats .wrap{grid-template-columns:1fr}
+  .stat,.stat:first-child{border-left:0;border-top:1px solid var(--line);padding:28px 0}
+  .stat:first-child{border-top:0}
+}
+.f1{position:relative}
+.slot .search{margin-top:0}
+.field select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238d968b' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 2px center;padding-right:22px;cursor:pointer}
+.sg{position:absolute;left:-1px;right:-1px;top:calc(100% + 8px);margin:0;padding:6px;list-style:none;background:var(--surface);border:1px solid var(--line2);border-radius:8px;z-index:15}
+.sg li{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:4px;font-size:15px;cursor:pointer}
+.sg li small{margin:0;display:inline;color:var(--muted)}
+.sg li[aria-selected=true],.sg li:hover{background:#151b15}
+.links a[aria-current=page]{color:var(--text)}
+#home,#opps{animation:fade .3s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.opps{padding-top:56px;padding-bottom:96px}
+.pt{font:800 clamp(40px,5.5vw,72px)/1 var(--display);letter-spacing:-.045em;margin:0 0 36px}
+.pt:focus{outline:0}
+.bar{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin:22px 0 14px;font-size:15px;color:var(--muted)}
+#count{color:var(--text);font-weight:600}
+.active{display:flex;gap:8px;flex:1;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line2);border-radius:4px;padding:2px 4px 2px 10px;font-size:14px;color:var(--text)}
+.tag button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:17px;line-height:1;padding:2px 6px}
+.tag button:hover{color:var(--green)}
+.sort select{background:none;border:0;color:var(--text);font:500 15px var(--body);cursor:pointer}
+.sort select option{background:#0a0c0a}
+.empty{padding:56px 0;border-top:1px solid var(--line)}
+.empty h3{font:700 26px var(--display);letter-spacing:-.02em;margin:0 0 8px}
+.empty p{color:var(--muted);margin:0 0 22px;max-width:34em}
+#list{display:grid;gap:12px}
+.card{position:relative;display:grid;grid-template-columns:56px minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px 28px;align-items:start;padding:22px 24px;background:var(--surface);border:1px solid var(--line);border-radius:8px;transition:border-color .15s,background .15s,opacity .2s,transform .2s;animation:fade .35s both;animation-delay:calc(var(--i)*30ms)}
+.card:hover{border-color:var(--line2);background:#0d110d}
+.card.fresh::before{content:"";position:absolute;left:-1px;top:18px;bottom:18px;width:3px;background:var(--green);border-radius:0 2px 2px 0}
+.card.out{opacity:0;transform:translateX(10px)}
+.logo{width:56px;height:56px;border-radius:8px;background:#101410;border:1px solid var(--line2);display:grid;place-items:center}
+.co{display:block;font-size:14px;color:var(--muted)}
+.card h3{font:700 21px/1.25 var(--display);letter-spacing:-.02em;margin:2px 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;color:#b4bcb1;border:1px solid var(--line2);border-radius:4px;padding:2px 9px}
+.facts,.payc{padding-top:20px}
+.facts{display:grid;gap:4px;font-size:15px}
+.facts b{font-weight:600}
+.facts .m{color:var(--muted);font-size:14px}
+.mode{display:inline-flex;align-items:center;gap:8px;color:var(--text)}
+.mode::before{content:"";width:8px;height:8px;border-radius:50%;background:#8d968b}
+.mode[data-m=Remote]::before{background:var(--green)}
+.mode[data-m=Hybrid]::before{background:var(--yellow)}
+.payc b{display:block;font:800 22px/1.2 var(--display);letter-spacing:-.02em}
+.payc span{font-size:14px;color:var(--muted)}
+.payc .post{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+.payc em{display:block;margin-top:2px;font-style:normal;font-size:13.5px;color:var(--yellow)}
+.act{display:flex;gap:8px;align-items:center;padding-top:14px}
+.bm{width:40px;height:40px;display:grid;place-items:center;background:none;border:1px solid var(--line2);border-radius:6px;color:var(--muted);cursor:pointer;transition:color .15s,border-color .15s}
+.bm:hover{color:var(--text);border-color:#445044}
+.bm[aria-pressed=true]{color:var(--green);border-color:var(--green)}
+.bm[aria-pressed=true] path{fill:currentColor}
+.bm.pop svg{animation:pop .28s ease}
+@keyframes pop{50%{transform:scale(1.3)}}
+.btn.apply{min-width:92px}
+.btn.done{background:transparent;color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.btn.done:hover{background:transparent}
+.savedbtn{background:none;border:1px solid var(--line2);border-radius:6px;color:var(--text);font:500 14px var(--body);padding:6px 12px;cursor:pointer;transition:border-color .15s,color .15s}
+.savedbtn span{color:var(--muted);margin-left:4px}
+.savedbtn[aria-pressed=true]{border-color:var(--green);color:var(--green)}
+@media (max-width:1000px){
+  .card{grid-template-columns:56px 1fr 1fr;gap:16px 20px;padding:20px}
+  .card .body{grid-column:2/-1}
+  .facts,.payc{padding-top:0;grid-column:2}
+  .payc{grid-column:3}
+  .act{grid-column:1/-1;justify-content:flex-end;border-top:1px solid var(--line);padding-top:16px}
+}
+@media (max-width:560px){
+  .card{grid-template-columns:56px 1fr}
+  .card .body,.facts,.payc,.act{grid-column:1/-1}
+  .card .body{grid-column:2}
+  .logo{grid-row:1}
+  .payc{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+  .payc .post,.payc em{flex-basis:100%}
+  .act .apply{flex:1}
+}
+.search.one{grid-template-columns:1fr auto}
+.search.one .field{border:0}
+.search.one .btn{grid-column:auto;height:auto}
+.frow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.fg{position:relative}
+.fbtn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;background:none;border:1px solid var(--line2);border-radius:6px;color:var(--text);font:500 14px var(--body);cursor:pointer;transition:border-color .15s}
+.fbtn:hover{border-color:#445044}
+.fbtn[aria-expanded=true]{border-color:var(--text)}
+.fbtn.on{border-color:var(--green)}
+.fbtn svg{color:var(--muted);transition:transform .15s}
+.fbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.fbtn .n{min-width:18px;padding:0 6px;border-radius:9px;background:var(--green);color:var(--green-ink);font:600 12px/18px var(--body);text-align:center}
+.pop{position:absolute;top:calc(100% + 8px);left:0;z-index:12;min-width:220px;padding:8px;background:var(--surface);border:1px solid var(--line2);border-radius:8px;animation:fade .15s both}
+.opt{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:4px;font-size:14.5px;cursor:pointer}
+.opt:hover{background:#151b15}
+.opt small{margin-left:auto;color:var(--muted);font-size:13px}
+.opt.zero{color:#566056}
+.opt input{appearance:none;-webkit-appearance:none;flex:none;width:16px;height:16px;margin:0;border:1.5px solid #445044;border-radius:3px;display:grid;place-content:center;cursor:pointer}
+.opt input:checked{background:var(--green);border-color:var(--green)}
+.opt input:checked::after{content:"";width:8px;height:4px;border-left:2px solid var(--green-ink);border-bottom:2px solid var(--green-ink);transform:rotate(-45deg) translate(1px,-1px)}
+.pop.pay{min-width:270px;padding:16px}
+.pop.pay label{display:block;font-size:14px;margin-bottom:14px}
+.pop.pay output{float:right;color:var(--green);font-weight:600}
+.pop.pay input{width:100%;margin:8px 0 0;accent-color:var(--green)}
+.pop.pay p{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.fclear{background:none;border:0;padding:6px 4px;color:var(--green);font:500 14px var(--body);cursor:pointer}
+.fclear:hover{text-decoration:underline}
+@media (max-width:560px){.fg{position:static}.filters{position:relative}.pop{left:0;right:0}.frow{align-items:flex-start}}
+.featured{padding-bottom:88px}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sec-h h2{font:800 clamp(30px,4vw,44px)/1.05 var(--display);letter-spacing:-.04em;margin:0 0 8px}
+.sec-h p{margin:0;color:var(--muted);font-size:16px}
+.more{color:var(--green);font-weight:500;font-size:15px;border-bottom:1px solid transparent}
+.more:hover{border-color:var(--green)}
+.ft-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.w7{grid-column:span 7}.w5{grid-column:span 5}
+.ft{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:30px 30px 28px;background:var(--surface);border:1px solid var(--line);border-radius:8px;transition:border-color .15s}
+.ft::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c)}
+.ft:hover{border-color:var(--line2)}
+.ft-top{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.ft-co{min-width:0}
+.ft-co b{display:block;font-weight:600;font-size:16px}
+.ft-co span{font-size:14px;color:var(--muted)}
+.flag{margin-left:auto;align-self:flex-start;border:1px solid var(--yellow);color:var(--yellow);border-radius:4px;padding:2px 9px;font:600 12.5px/1.6 var(--body);white-space:nowrap}
+.ft h3{font:800 clamp(24px,2.6vw,32px)/1.1 var(--display);letter-spacing:-.035em;margin:0 0 24px}
+.ft .tags{margin:-8px 0 24px}
+.ft-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:auto 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ft-facts div{padding:16px 0 16px 18px;border-left:1px solid var(--line)}
+.ft-facts div:first-child{padding-left:0;border-left:0}
+.ft-facts dt{font-size:12.5px;color:var(--muted);margin-bottom:3px}
+.ft-facts dd{margin:0;font-size:15px;font-weight:600}
+.ft-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:24px}
+.ft-pay b{display:block;font:800 clamp(26px,3vw,34px)/1.1 var(--display);letter-spacing:-.03em}
+.ft-pay span{font-size:14px;color:var(--muted)}
+.ft-bottom .btn{height:44px;padding:0 22px}
+@media (max-width:980px){.w7,.w5{grid-column:span 6}}
+@media (max-width:640px){.w7,.w5{grid-column:span 12}.ft{padding:24px 20px}.ft-facts div{padding-left:12px}.ft-facts dd{font-size:14px}.ft-bottom{flex-wrap:wrap}.ft-bottom .btn{flex:1}}
+.co:hover,.ft-co b a:hover{color:var(--green)}
+.cosec{padding-bottom:96px;scroll-margin-top:88px}
+.cocount{color:var(--muted);font-size:15px}
+.gchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.gchips button{background:none;border:1px solid var(--line2);border-radius:6px;color:var(--muted);font:500 14px var(--body);padding:7px 14px;cursor:pointer;transition:border-color .15s,color .15s}
+.gchips button:hover{color:var(--text)}
+.gchips button[aria-pressed=true]{border-color:var(--green);color:var(--green)}
+.co-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cot{display:flex;flex-direction:column;gap:12px;padding:28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .15s}
+.cot[hidden]{display:none}
+.cot:hover{background:#0b0e0b}
+.cot:hover h3{color:var(--green)}
+.cot-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.cot .logo{width:48px;height:48px}
+.cot .logo svg{width:22px;height:22px}
+.cot .ind{font-size:13.5px;color:var(--muted);text-align:right}
+.cot h3{font:800 24px/1.15 var(--display);letter-spacing:-.03em;margin:0;transition:color .15s}
+.cot p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.cot-foot{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;gap:12px;font-size:14.5px;color:var(--muted)}
+.cot-foot b{color:var(--green);font-weight:600}
+.cp{padding-top:36px;padding-bottom:96px}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:28px}
+.crumb a:hover{color:var(--text)}
+.crumb span{margin:0 10px;color:#445044}
+.cp-head{display:grid;grid-template-columns:88px minmax(0,1fr);gap:28px;align-items:center;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.cp-head .logo{width:88px;height:88px}
+.cp-head .logo svg{width:40px;height:40px}
+.cp h1{font:800 clamp(40px,6vw,76px)/1 var(--display);letter-spacing:-.045em;margin:0 0 12px}
+.cp h1:focus{outline:0}
+.cp-tag{margin:0;color:var(--muted);font-size:19px;max-width:36em}
+.cp-meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;font-size:15px}
+.hire{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:600}
+.hire i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.cp-cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:64px;padding-top:44px;align-items:start}
+.k{font:700 15px var(--body);color:var(--muted);margin:0 0 14px}
+.ov{margin:0 0 16px;font-size:17.5px;line-height:1.7;color:#d3d9d0;max-width:40em}
+.cp-cols h2.k:not(:first-child){margin-top:44px}
+.tags.big span{font-size:14px;padding:4px 12px}
+.tags.big b{margin-left:8px;color:var(--yellow);font-weight:600}
+.op{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.8fr) auto;gap:16px 28px;align-items:start;padding:22px 0;border-top:1px solid var(--line)}
+.op:last-child{border-bottom:1px solid var(--line)}
+.op h3{font:700 19px/1.3 var(--display);letter-spacing:-.02em;margin:0 0 10px}
+.op-m{display:grid;gap:3px;font-size:14.5px;color:var(--muted)}
+.op-m .mode{color:var(--text)}
+.op-p b{display:block;font:800 19px/1.2 var(--display);letter-spacing:-.02em}
+.op-p span,.op-p small{display:block;font-size:13.5px;color:var(--muted)}
+.op-p em{display:block;font-style:normal;font-size:13.5px;color:var(--yellow)}
+.op .more{white-space:nowrap;align-self:center}
+.cp-side{position:sticky;top:96px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.cp-side dl{margin:0 0 22px}
+.cp-side dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.cp-side dt{color:var(--muted)}
+.cp-side dd{margin:0;font-weight:600;text-align:right}
+.cp-side .btn{width:100%;height:46px}
+@media (max-width:980px){
+  .co-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cp-cols{grid-template-columns:1fr;gap:48px}
+  .cp-side{position:static}
+}
+@media (max-width:760px){
+  .op{grid-template-columns:1fr 1fr}
+  .op-t{grid-column:1/-1}
+  .op .more{grid-column:1/-1;align-self:start}
+}
+@media (max-width:600px){
+  .co-grid{grid-template-columns:1fr}
+  .cot{padding:24px 20px}
+  .cp-head{grid-template-columns:64px 1fr;gap:18px}
+  .cp-head .logo{width:64px;height:64px}
+  .cp-head .logo svg{width:30px;height:30px}
+}
+a.row:hover h3{color:var(--green)}
+.card .co,.card .bm,.card .apply{position:relative;z-index:1}
+.cl::after{content:"";position:absolute;inset:0}
+.card:hover .cl{color:var(--green)}
+.card h3{transition:color .15s}
+.btn.ghost{background:none;color:var(--text);box-shadow:inset 0 0 0 1px var(--line2);gap:10px}
+.btn.ghost:hover{background:none;box-shadow:inset 0 0 0 1px #445044}
+.btn.ghost[aria-pressed=true]{color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.btn.ghost[aria-pressed=true] path{fill:currentColor}
+.btn.big{height:48px;width:100%;font-size:16px}
+.dt h1{font:800 clamp(32px,5vw,58px)/1.03 var(--display);letter-spacing:-.045em;margin:0 0 12px}
+.dt .cp-tag{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:17px}
+.dt .cp-tag a{color:var(--text);font-weight:600}
+.dt .cp-tag a:hover{color:var(--green)}
+.cp-meta .new{margin:0}
+.dfacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;margin:40px 0 0;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.dfacts>div{background:var(--bg);padding:18px 20px}
+.dfacts dt{font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.dfacts dd{margin:0;font-size:16px;font-weight:600;line-height:1.35}
+.dfacts dd small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:var(--muted)}
+.dfacts dd.soon small{color:var(--yellow)}
+.dcols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:64px;align-items:start;padding-top:12px}
+.dsec{padding:32px 0;border-top:1px solid var(--line)}
+.dsec:first-child{border-top:0}
+.dsec h2{font:700 22px/1.2 var(--display);letter-spacing:-.02em;margin:0 0 16px}
+.dlist{margin:0;padding:0;list-style:none}
+.dlist li{position:relative;padding-left:24px;margin:0 0 11px;color:#d3d9d0;line-height:1.6;font-size:16.5px}
+.dlist li::before{content:"";position:absolute;left:0;top:.8em;width:10px;height:2px;background:var(--green)}
+.cinfo{display:flex;flex-wrap:wrap;gap:6px 24px;margin:18px 0;color:var(--muted);font-size:14.5px}
+.clinks{display:flex;flex-wrap:wrap;gap:10px 28px}
+.apply-card .ap-pay b{display:block;font:800 34px/1.1 var(--display);letter-spacing:-.03em}
+.apply-card .ap-pay span{color:var(--muted);font-size:14.5px}
+.ap-dl{margin:16px 0 20px;font-size:15px;color:var(--text)}
+.ap-dl.soon{color:var(--yellow)}
+.apply-card .btn{margin-bottom:10px}
+.ap-note{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.simh{margin:64px 0 20px;font:800 clamp(26px,3.4vw,36px)/1.1 var(--display);letter-spacing:-.035em}
+.dbar{display:none}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#111611;border:1px solid var(--line2);border-radius:6px;padding:10px 18px;font-size:14.5px;z-index:30;transition:opacity .2s,transform .2s;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1100px){.dfacts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:980px){
+  .dcols{grid-template-columns:1fr;gap:0}
+  .apply-card{display:none}
+  .dt{padding-bottom:120px}
+  .dbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:15;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .dbar .bm{width:48px;height:48px;flex:none}
+  .dbar .btn{flex:1;height:48px;font-size:16px}
+  #toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:560px){.dfacts{grid-template-columns:repeat(2,minmax(0,1fr))}.dfacts>div{padding:14px 16px}}
+.avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--green);color:var(--green-ink);font:700 13px var(--display);flex:none}
+.avatar.big{width:44px;height:44px;font-size:15px}
+.btn.sm{height:34px;padding:0 14px;font-size:14px}
+.dsh{padding-top:40px;padding-bottom:96px}
+.dshell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px;align-items:start}
+.side{position:sticky;top:92px}
+.suser{display:flex;gap:12px;align-items:center;padding-bottom:22px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.suser b{display:block;font:700 16px/1.25 var(--display)}
+.suser small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.snav{display:grid;gap:2px}
+.snav a{position:relative;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:6px;color:var(--muted);font-weight:500;font-size:15px;transition:background .15s,color .15s}
+.snav a:hover{color:var(--text);background:#0c0f0c}
+.snav a[aria-current=page]{color:var(--text);background:#111611}
+.snav a[aria-current=page]::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--green)}
+.snav svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.snav em{margin-left:auto;font-style:normal;font-size:12.5px;color:var(--muted)}
+.snav-x{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 12px;margin-top:6px;color:var(--muted);font:500 14px var(--body);cursor:pointer}
+.snav-x:hover{color:var(--green)}
+.dwelcome h1{font:800 clamp(30px,4.2vw,50px)/1.05 var(--display);letter-spacing:-.045em;margin:0 0 10px}
+.dwelcome h1:focus{outline:0}
+.dwelcome p{margin:0 0 30px;color:var(--muted);font-size:17px;max-width:40em}
+.dgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.s5{grid-column:span 5}.s7{grid-column:span 7}
+.stack{display:grid;gap:20px;align-content:start}
+.dpan{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px;min-width:0}
+.dpan-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.dpan-h h2{font:700 17px var(--display);letter-spacing:-.01em;margin:0}
+.dpan-h a,.dpan-h button{font:500 14px var(--body);color:var(--green);background:none;border:0;padding:0;cursor:pointer}
+.dpan-h a:hover,.dpan-h button:hover{text-decoration:underline}
+.empty2{padding:22px 0 6px;color:var(--muted);font-size:15px}
+.empty2 a{color:var(--green)}
+.comp-n b{font:800 56px/1 var(--display);letter-spacing:-.05em}
+.comp-n span{margin-left:10px;color:var(--muted);font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;height:6px;margin:18px 0 20px}
+.seg i{background:#1d221d;border-radius:1px}
+.seg i.on{background:var(--green)}
+.chk{list-style:none;margin:0;padding:0;font-size:15px}
+.chk li,.chk a{display:flex;align-items:center;gap:12px;padding:8px 0}
+.chk li{color:var(--muted)}
+.chk a{color:var(--text)}
+.chk a:hover{color:var(--yellow)}
+.chk em{margin-left:auto;font-style:normal;color:var(--yellow)}
+.cb{flex:none;width:16px;height:16px;border:1.5px solid var(--yellow);border-radius:3px}
+.chk .ok .cb{background:var(--green);border-color:var(--green);display:grid;place-content:center}
+.chk .ok .cb::after{content:"";width:8px;height:4px;border-left:2px solid var(--green-ink);border-bottom:2px solid var(--green-ink);transform:rotate(-45deg) translate(1px,-1px)}
+.stats4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats4 a{padding:16px 0 16px 16px;border-left:1px solid var(--line);transition:background .15s}
+.stats4 a:first-child{padding-left:0;border-left:0}
+.stats4 a:hover b{color:var(--green)}
+.stats4 b{display:block;font:800 36px/1.1 var(--display);letter-spacing:-.04em;transition:color .15s}
+.stats4 span{font-size:13.5px;color:var(--muted)}
+.pipe{display:flex;gap:3px;height:8px}
+.pipe i{border-radius:1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+.dr{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.dr.compact{grid-template-columns:minmax(0,1fr) auto;padding:12px 0}
+.dr-main{display:flex;gap:14px;align-items:center;min-width:0}
+.dr-main>span{min-width:0}
+.dr-main b{display:block;font:700 16px/1.3 var(--display);letter-spacing:-.01em;transition:color .15s}
+.dr-main:hover b{color:var(--green)}
+.dr-main small,.dr-mid small{display:block;color:var(--muted);font-size:13.5px}
+.dr-main .tags{margin-top:8px}
+.dr .logo{width:44px;height:44px}
+.dr .logo svg{width:20px;height:20px}
+.dr.compact .logo{width:38px;height:38px}
+.dr.compact .logo svg{width:18px;height:18px}
+.dr-mid b{display:block;font:700 16px var(--display)}
+.dr-mid .soon{color:var(--yellow)}
+.dr-act{display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.tags span.hit{border-color:var(--green);color:var(--green)}
+.match{color:var(--green)}
+.pill{display:inline-block;padding:2px 10px;border-radius:4px;font-size:12.5px;font-weight:600;border:1px solid var(--line2);color:var(--muted);margin-bottom:4px}
+.pill[data-s="In review"]{color:var(--yellow);border-color:var(--yellow)}
+.pill[data-s=Interview]{color:var(--text);border-color:#8d968b}
+.pill[data-s=Offer]{color:var(--green);border-color:var(--green)}
+.psec{padding:26px 0;border-top:1px solid var(--line);scroll-margin-top:92px}
+.psec:first-of-type{border-top:0}
+.psec-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.psec-h h2{font:700 19px var(--display);letter-spacing:-.02em;margin:0}
+.chip{font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:4px;border:1px solid var(--green);color:var(--green)}
+.chip.todo{border-color:var(--yellow);color:var(--yellow)}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.fld{display:block}
+.fld.w{grid-column:1/-1}
+.fld span{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+.fld input,.fld textarea{width:100%;background:#050705;border:1px solid var(--line2);border-radius:6px;padding:10px 12px;color:var(--text);font:400 15.5px var(--body);transition:border-color .15s}
+.fld textarea{min-height:84px;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--green)}
+.frm-act{grid-column:1/-1;display:flex;gap:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0;padding-top:0}
+.item b{display:block;font-size:16px}
+.item small{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+.add{margin-top:6px}
+.add summary{list-style:none;display:inline-flex;cursor:pointer}
+.add summary::-webkit-details-marker{display:none}
+.sklist{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.sklist span{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line2);border-radius:4px;padding:3px 4px 3px 11px;font-size:14px}
+.sklist button{background:none;border:0;color:var(--muted);font-size:17px;line-height:1;padding:2px 6px;cursor:pointer}
+.sklist button:hover{color:var(--green)}
+.skadd{display:flex;gap:10px;max-width:420px}
+.skadd input{flex:1;min-width:0;background:#050705;border:1px solid var(--line2);border-radius:6px;padding:8px 12px;color:var(--text);font:400 15px var(--body)}
+.skadd input:focus{outline:0;border-color:var(--green)}
+.sugg{margin-top:14px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sugg button{background:none;border:1px dashed var(--line2);border-radius:4px;color:var(--text);font:500 13.5px var(--body);padding:3px 10px;cursor:pointer}
+.sugg button:hover{border-color:var(--green);color:var(--green)}
+.drop{display:block;border:1px dashed var(--line2);border-radius:8px;padding:28px;cursor:pointer;transition:border-color .15s}
+.drop:hover{border-color:var(--green)}
+.drop b{display:block;font-size:16px;margin-bottom:4px}
+.drop span{color:var(--muted);font-size:14px}
+.gate{padding:80px 0;max-width:560px}
+.gate h1{font:800 clamp(30px,4vw,46px)/1.05 var(--display);letter-spacing:-.045em;margin:0 0 14px}
+.gate h1:focus{outline:0}
+.gate p{color:var(--muted);font-size:17px;margin:0 0 26px}
+@media (max-width:1100px){.s5,.s7{grid-column:span 12}}
+@media (max-width:900px){
+  .dshell{grid-template-columns:1fr;gap:28px}
+  .side{position:static}
+  .suser{padding-bottom:16px}
+  .snav{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}
+  .snav a{flex:none;padding:9px 14px;border:1px solid var(--line2)}
+  .snav a[aria-current=page]{border-color:var(--green)}
+  .snav a[aria-current=page]::before{display:none}
+  .snav svg{display:none}
+  .snav-x{display:inline-block;width:auto}
+}
+@media (max-width:700px){
+  .dr{grid-template-columns:1fr;gap:12px}
+  .dr.compact{grid-template-columns:minmax(0,1fr) auto}
+  .dr-act{justify-content:flex-start}
+  .stats4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats4 a:nth-child(3){padding-left:0;border-left:0}
+  .stats4 a:nth-child(n+3){border-top:1px solid var(--line)}
+  .frm{grid-template-columns:1fr}
+  .dpan{padding:20px}
+}
+.pill{--c:#8d968b;display:inline-flex;align-items:center;gap:7px;margin:0;padding:3px 10px;border-radius:4px;font-size:12.5px;font-weight:600;color:var(--text);border:1px solid var(--line2);white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.pill[data-s="Under Review"]{--c:#ffe14d;color:var(--text);border-color:var(--line2)}
+.pill[data-s=Shortlisted]{--c:#b79bff;color:var(--text);border-color:var(--line2)}
+.pill[data-s=Interview]{--c:#6cc4ff;color:var(--text);border-color:var(--line2)}
+.pill[data-s=Offer]{--c:#39ff6a;color:var(--green);border-color:var(--green)}
+.pill[data-s=Rejected]{--c:#ff7a59;color:var(--text);border-color:var(--line2)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
+.gchips b{font-weight:600;margin-left:8px;color:var(--text)}
+.lnk{background:none;border:0;padding:0;color:var(--green);font:inherit;cursor:pointer}
+.lnk:hover{text-decoration:underline}
+.trk-tools{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
+.trk-q{flex:1 1 240px;display:flex;align-items:center;gap:10px;background:#050705;border:1px solid var(--line2);border-radius:6px;padding:0 12px;color:var(--muted);transition:border-color .15s}
+.trk-q:focus-within{border-color:var(--green)}
+.trk-q input{flex:1;min-width:0;background:none;border:0;color:var(--text);font:400 15px var(--body);padding:10px 0}
+.trk-q input:focus{outline:0}
+.trk-tools select,.trk-sel select{background:#050705;border:1px solid var(--line2);border-radius:6px;color:var(--text);padding:9px 12px;font:500 14.5px var(--body);cursor:pointer}
+.trk-tools select option,.trk-sel select option{background:#0a0c0a}
+.seg2{display:inline-flex;border:1px solid var(--line2);border-radius:6px;overflow:hidden}
+.seg2 button{background:none;border:0;padding:9px 16px;color:var(--muted);font:500 14.5px var(--body);cursor:pointer}
+.seg2 button[aria-pressed=true]{background:#111611;color:var(--text)}
+.trk-count{margin:16px 0 8px;font-size:14px;color:var(--muted)}
+.trk-h,.trk-r summary{display:grid;grid-template-columns:minmax(0,2.3fr) 110px 150px minmax(0,1.2fr) 20px;gap:18px;align-items:center}
+.trk-h{padding:10px 0;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line)}
+.trk-r{border-bottom:1px solid var(--line)}
+.trk-r summary{position:relative;padding:16px 0;cursor:pointer;list-style:none;transition:background .15s}
+.trk-r summary::-webkit-details-marker{display:none}
+.trk-r summary:hover .trk-role b{color:var(--green)}
+.trk-r[open]{background:#090b09}
+.trk-role{display:flex;gap:14px;align-items:center;min-width:0}
+.trk-role>span{min-width:0}
+.trk-role b{display:block;font:700 16px/1.3 var(--display);letter-spacing:-.01em;transition:color .15s}
+.trk-role small,.trk-d small,.trk-p small{display:block;font-size:13px;color:var(--muted)}
+.trk-role .logo{width:44px;height:44px}
+.trk-role .logo svg{width:20px;height:20px}
+.trk-d{font-size:15px}
+.trk-seg{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;height:6px;margin-bottom:7px}
+.trk-seg i{background:#1d221d;border-radius:1px}
+.chev{color:var(--muted);transition:transform .15s}
+.trk-r[open] .chev{transform:rotate(180deg)}
+.trk-x{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px;padding:8px 20px 30px 58px}
+.trk-next{margin:0 0 22px;padding:14px 16px;border:1px solid var(--line2);border-radius:6px;font-size:15px;color:#d3d9d0}
+.trk-next b{display:block;font-size:12.5px;color:var(--yellow);margin-bottom:3px}
+.tl{list-style:none;margin:0;padding:0 0 0 26px;position:relative}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:10px;width:2px;background:var(--line2)}
+.tl li{position:relative;padding-bottom:20px}
+.tl li::before{content:"";position:absolute;left:-26px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid #090b09}
+.tl li.now::before{box-shadow:0 0 0 2px var(--c)}
+.tl li.todo::before{background:#090b09;border:2px solid var(--line2)}
+.tl b{display:block;font-size:15.5px}
+.tl li.todo b{color:var(--muted);font-weight:500}
+.tl span{font-size:13px;color:var(--muted)}
+.tl p{margin:3px 0 0;font-size:14.5px;color:#b4bcb1}
+.trk-f{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:0 0 18px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.trk-f>div{background:#090b09;padding:12px 14px}
+.trk-f dt{font-size:12.5px;color:var(--muted)}
+.trk-f dd{margin:2px 0 0;font-size:15px;font-weight:600}
+.trk-side .fld{margin-bottom:16px}
+.trk-act{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.trk-sel span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.trk-sel select{padding:6px 10px;font-size:14px}
+.feed2{list-style:none;margin:8px 0 0;padding:0}
+.feed2 li{display:grid;grid-template-columns:96px 1fr;gap:0 26px;position:relative;padding:0 0 26px}
+.feed2 li::before{content:"";position:absolute;left:111px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--c)}
+.feed2 li::after{content:"";position:absolute;left:116px;top:20px;bottom:-6px;width:1px;background:var(--line2)}
+.feed2 li:last-child::after{display:none}
+.feed2 .fd{font-weight:600;font-size:15px;text-align:right}
+.feed2 .fd small,.feed2 small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.feed2 div{padding-left:22px}
+.feed2 p{margin:0 0 6px;font-size:15.5px}
+.feed2 a:hover b{color:var(--green)}
+.feed2 .pill{margin-bottom:6px}
+@media (max-width:900px){
+  .trk-h{display:none}
+  .trk-r summary{display:flex;flex-wrap:wrap;gap:10px 18px;padding:16px 28px 16px 0}
+  .trk-role{flex:1 1 100%}
+  .trk-p{flex:1 1 140px}
+  .chev{position:absolute;right:0;top:24px}
+  .trk-x{grid-template-columns:1fr;gap:26px;padding:6px 0 26px}
+}
+@media (max-width:560px){.feed2 li{grid-template-columns:1fr}.feed2 .fd{text-align:left;margin-bottom:6px;padding-left:22px}.feed2 li::before{left:0;top:6px}.feed2 li::after{left:5px}}
+.lo{background:none;border:0;color:var(--muted);font:500 15px var(--body);cursor:pointer;padding:0}
+.lo:hover{color:var(--green)}
+.auth{padding-top:56px;padding-bottom:96px}
+.authgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:96px;align-items:center;min-height:580px}
+.auth-side h2{font:800 clamp(34px,4.6vw,58px)/1.02 var(--display);letter-spacing:-.045em;margin:0 0 18px;max-width:11em}
+.auth-side p{margin:0 0 36px;color:var(--muted);font-size:18px;max-width:26em}
+.auth-side .ladder{max-width:170px;margin:0}
+.auth-card{padding:36px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.auth-card h1{font:800 32px/1.1 var(--display);letter-spacing:-.04em;margin:0 0 8px}
+.auth-card h1:focus{outline:0}
+.asub{margin:0 0 24px;color:var(--muted);font-size:16px}
+.asub b{color:var(--text);font-weight:600;word-break:break-all}
+.af{margin-bottom:18px}
+.af>label:not(.terms){display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.afw{position:relative}
+.af input[type=text],.af input[type=email],.af input[type=password]{width:100%;height:46px;background:#050705;border:1px solid var(--line2);border-radius:6px;padding:0 14px;color:var(--text);font:400 16px var(--body);transition:border-color .15s}
+.af input::placeholder{color:#566056}
+.af input:focus{outline:0;border-color:var(--green)}
+.af input[aria-invalid=true]{border-color:#ff7a59}
+.afw input[data-pw]{padding-right:72px}
+.pwt{position:absolute;right:6px;top:6px;height:34px;padding:0 10px;background:none;border:0;color:var(--muted);font:500 13.5px var(--body);cursor:pointer}
+.pwt:hover{color:var(--text)}
+.ae{margin:6px 0 0;font-size:13.5px;line-height:1.45;color:#ff9a80}
+.ae:empty{display:none}
+.ae a{color:var(--green);text-decoration:underline}
+.hint{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.terms{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#c6cdc3;cursor:pointer}
+.terms input{appearance:none;-webkit-appearance:none;flex:none;width:16px;height:16px;margin:2px 0 0;border:1.5px solid #445044;border-radius:3px;display:grid;place-content:center;cursor:pointer}
+.terms input:checked{background:var(--green);border-color:var(--green)}
+.terms input:checked::after{content:"";width:8px;height:4px;border-left:2px solid var(--green-ink);border-bottom:2px solid var(--green-ink);transform:rotate(-45deg) translate(1px,-1px)}
+.terms input[aria-invalid=true]{border-color:#ff7a59}
+.arow{display:flex;justify-content:flex-end;margin:-6px 0 18px;font-size:14px}
+.arow a{color:var(--green)}
+.aerr{margin-bottom:18px;padding:12px 14px;border:1px solid #ff7a59;border-radius:6px;font-size:14.5px;color:#ffb4a3}
+.aflash{margin-bottom:18px;padding:12px 14px;border:1px solid var(--green);border-radius:6px;font-size:14.5px;color:var(--green)}
+.aform .btn.big{margin-top:4px}
+.aalt{margin:22px 0 0;text-align:center;font-size:15px;color:var(--muted)}
+.aalt a{color:var(--green)}
+.aalt a:hover,.arow a:hover{text-decoration:underline}
+.aback{display:inline-block;margin-bottom:18px;color:var(--muted);font-size:14px}
+.aback:hover{color:var(--text)}
+.ademo{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.ademo button{background:none;border:1px solid var(--line2);border-radius:6px;color:var(--text);font:500 13.5px var(--body);padding:5px 12px;cursor:pointer}
+.ademo button:hover{border-color:var(--green);color:var(--green)}
+.ademo-note{margin:0 0 18px;padding:12px 14px;border:1px solid var(--line2);border-radius:6px;font-size:14px;color:var(--muted)}
+.roles{display:grid;gap:12px}
+.role{display:block;position:relative;padding:20px 52px 20px 20px;border:1px solid var(--line2);border-radius:8px;transition:border-color .15s,background .15s}
+.role:hover{border-color:var(--green);background:#0b0e0b}
+.role b{display:block;font:700 18px var(--display);letter-spacing:-.01em;margin-bottom:4px}
+.role span{color:var(--muted);font-size:14.5px}
+.role i{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--green);font-size:20px}
+.emp-h{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.stats4.solo{margin:0;border:0}
+.stats4.solo>div{padding:4px 0 4px 20px;border-left:1px solid var(--line)}
+.stats4.solo>div:first-child{padding-left:0;border-left:0}
+.stats4.solo b{display:block;font:800 36px/1.1 var(--display);letter-spacing:-.04em}
+.stats4.solo span{font-size:13.5px;color:var(--muted)}
+.emp-g{margin-top:20px}
+.fld select{width:100%;background:#050705;border:1px solid var(--line2);border-radius:6px;padding:10px 12px;color:var(--text);font:400 15.5px var(--body)}
+.mini-sel{background:#050705;border:1px solid var(--line2);border-radius:6px;color:var(--text);padding:6px 8px;font:500 13.5px var(--body);cursor:pointer}
+.mini-sel option,.fld select option{background:#0a0c0a}
+.dr-main>.avatar{flex:none}
+@media (max-width:900px){.authgrid{grid-template-columns:1fr;gap:0;min-height:0}.auth-side{display:none}.auth{padding-top:32px}}
+@media (max-width:560px){.auth-card{padding:26px 20px}.emp-h{flex-direction:column}.stats4.solo{grid-template-columns:repeat(2,1fr);gap:16px 0}.stats4.solo>div:nth-child(3){padding-left:0;border-left:0}}
+@media (prefers-reduced-motion:reduce){.ladder .rung,.card,.bm.pop svg,#home,#opps,.pop{animation:none}.chev{transition:none}#toast{transition:none}.btn,.card{transition:none}}
+
+.bell{position:relative;background:none;border:1px solid var(--line2);border-radius:6px;width:38px;height:38px;color:var(--text);cursor:pointer;display:grid;place-items:center;transition:border-color .15s}
+.bell:hover,.bell[aria-expanded=true]{border-color:var(--green)}
+.bell b{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--yellow);color:#211b00;font:700 11px/18px var(--body);text-align:center}
+.nwrap{position:relative}
+.npanel{position:absolute;right:0;top:48px;width:360px;max-width:calc(100vw - 24px);max-height:70vh;overflow:auto;background:var(--surface);border:1px solid var(--line2);border-radius:8px;z-index:30}
+.npanel header{position:static;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:none;backdrop-filter:none}
+.npanel header h2{font:700 16px var(--display);margin:0}
+.npanel header button{background:none;border:0;color:var(--green);font:500 13.5px var(--body);cursor:pointer;padding:0}
+.nitem{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:13px 16px 13px 28px;color:var(--text);font:400 14.5px/1.45 var(--body);cursor:pointer;position:relative}
+.nitem:hover{background:#0f130f}
+.nitem small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.nitem.un::before{content:"";position:absolute;left:12px;top:20px;width:7px;height:7px;border-radius:50%;background:var(--green)}
+.nitem.un{font-weight:600}
+.nempty{padding:22px 16px;color:var(--muted);font-size:14.5px;border-top:1px solid var(--line)}
+.rs{padding-top:56px;padding-bottom:96px}
+.rs h1{font:800 clamp(38px,6vw,64px)/1 var(--display);letter-spacing:-.045em;margin:0 0 12px}
+.rs>.lede{margin:0 0 32px}
+.rsq{display:block;max-width:460px;margin-bottom:20px;background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:12px 16px;transition:border-color .15s}
+.rsq:focus-within{border-color:var(--green)}
+.rsq input{width:100%;background:none;border:0;color:var(--text);font:500 16px var(--body)}
+.rsq input:focus{outline:0}
+.rs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.rcard{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px;transition:border-color .15s}
+.rcard:hover{border-color:var(--green)}
+.rcard span{font:600 12.5px var(--body);color:var(--yellow)}
+.rcard h3{font:700 20px/1.25 var(--display);letter-spacing:-.02em;margin:0}
+.rcard p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.rcard small{color:var(--muted);font-size:13px}
+.art{max-width:720px}
+.art h1{font-size:clamp(32px,5vw,52px);margin:14px 0 10px}
+.art .meta{color:var(--muted);font-size:14.5px;margin-bottom:32px}
+.art h2{font:700 22px var(--display);letter-spacing:-.02em;margin:32px 0 10px}
+.art p{color:#d3d9d0;font-size:17.5px;line-height:1.7;margin:0 0 16px}
+.art .back{color:var(--green);font-size:15px}
+@media (max-width:560px){.npanel{position:fixed;left:12px;right:12px;top:76px;width:auto}}
+
+.smp{border:1px solid var(--line2);border-radius:4px;padding:1px 8px;font-size:12px;color:var(--muted)}
+.pv{background:var(--surface);color:var(--text);border:1px solid var(--line2);border-radius:8px;width:min(680px,calc(100vw - 24px));max-height:86vh;padding:24px}
+.pv::backdrop{background:rgba(0,0,0,.72)}
+.pv h1{font:800 clamp(26px,4vw,34px)/1.1 var(--display);letter-spacing:-.03em;margin:14px 0 6px}
+.pv-h{display:flex;justify-content:space-between;align-items:center;color:var(--yellow);font-weight:600;font-size:14px}
+.pv .ov{color:#d3d9d0;margin:0}
+#empBody .dr-act{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+#empBody .dr-mid small{display:block}
+.dr small+small{display:block}
+@media (max-width:560px){.frm{grid-template-columns:1fr}#empBody .dr{grid-template-columns:1fr}#empBody .dr-act{justify-content:flex-start}}
+.demo-footnote{display:block;flex-basis:100%;color:var(--muted);font-size:12px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="logo" href="#"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="0" y="16" width="22" height="4" fill="#39ff6a"/><rect x="0" y="9" width="15" height="4" fill="#39ff6a" opacity=".6"/><rect x="0" y="2" width="8" height="4" fill="#39ff6a" opacity=".3"/></svg>OpportunityHub</a>
+    <div class="links"><a href="#opportunities" data-t="Internship">Internships</a><a href="#opportunities" data-t="Full-time,Part-time">Jobs</a><a href="#companies" data-nav="co">Companies</a><a href="#resources" data-nav="rs">Resources</a></div>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileLinks">Menu <span aria-hidden="true">☰</span></button>
+    <div class="mobile-links" id="mobileLinks" hidden><a href="#opportunities" data-t="Internship">Internships</a><a href="#opportunities" data-t="Full-time,Part-time">Jobs</a><a href="#companies" data-nav="co">Companies</a><a href="#resources" data-nav="rs">Resources</a></div>
+    <div class="actions" id="auth"></div>
+  </nav>
+</header>
+
+<main>
+  <div id="home">
+  <section class="wrap hero">
+    <div>
+      <h1>Land your first role <span>before graduation does.</span></h1>
+      <p class="lede">Internships and entry-level jobs from companies that hire students and freshers, with the stipend and deadline shown up front.</p>
+    </div>
+    <svg class="ladder" viewBox="0 0 240 360" aria-hidden="true">
+      <line class="rail" x1="50" y1="0" x2="50" y2="360"/><line class="rail" x1="190" y1="0" x2="190" y2="360"/>
+      <g>
+        <line class="rung" style="--i:7" x1="50" y1="330" x2="190" y2="330"/>
+        <line class="rung" style="--i:6" x1="50" y1="282" x2="190" y2="282"/>
+        <line class="rung" style="--i:5" x1="50" y1="234" x2="190" y2="234"/>
+        <line class="rung" style="--i:4" x1="50" y1="186" x2="190" y2="186"/>
+        <line class="rung" style="--i:3" x1="50" y1="138" x2="190" y2="138"/>
+        <line class="rung on" style="--i:8" x1="50" y1="90" x2="190" y2="90"/>
+        <line class="rung" style="--i:1" x1="50" y1="42" x2="190" y2="42"/>
+      </g>
+      <rect class="you" x="112" y="76" width="16" height="10"/>
+    </svg>
+  </section>
+
+  <section class="wrap finder" style="margin-top:0;padding-bottom:72px">
+    <div class="slot" data-form="home"></div>
+    <div class="popular"><span>Popular</span>
+      <button type="button" data-q="Software">Software</button><button type="button" data-q="Design">Design</button><button type="button" data-q="Marketing">Marketing</button><button type="button" data-q="Finance">Finance</button><button type="button" data-q="Data">Data</button>
+    </div>
+  </section>
+
+  <section class="wrap featured" aria-labelledby="ftH">
+    <div class="sec-h">
+      <div><h2 id="ftH">Featured opportunities</h2><p>Hand-picked internships and jobs from teams hiring right now.</p></div>
+      <a class="more" href="#opportunities" data-t="">View all roles →</a>
+    </div>
+    <div class="ft-grid" id="featured"></div>
+  </section>
+
+  <section class="wrap latest">
+    <h2><span>Latest roles</span><a href="#opportunities" data-t="">View all</a></h2>
+    <div id="latestRows"></div>
+  </section>
+
+  <section class="wrap cosec" id="companies" aria-labelledby="coH">
+    <div class="sec-h">
+      <div><h2 id="coH">Discover companies</h2><p>See who’s hiring, what they build and which skills they look for.</p></div>
+      <span class="cocount" id="coCount"></span>
+    </div>
+    <div class="gchips" id="gchips"></div>
+    <div class="co-grid" id="coGrid"></div>
+  </section>
+
+  <section class="stats">
+    <div class="wrap">
+      <div class="stat"><b>12,000+</b><span>Open internships and entry-level roles</span></div>
+      <div class="stat"><b>850</b><span>Companies hiring this month</span></div>
+      <div class="stat"><b>48 hrs</b><span>Average time to a first response</span></div>
+    </div>
+  </section>
+  </div>
+
+  <div id="opps" hidden>
+    <section class="wrap opps">
+      <h1 class="pt" id="oppTitle" tabindex="-1">Opportunities</h1>
+      <div class="slot" data-form="opps"></div>
+      <div class="frow">
+        <div class="filters" id="filters"></div>
+        <label class="sort">Sort by <select id="sort"><option value="new">Latest</option><option value="dl">Deadline approaching</option><option value="rel">Relevance</option></select></label>
+      </div>
+      <div class="bar"><span id="count" aria-live="polite"></span><div class="active" id="active"></div><button class="fclear" id="clearAll" type="button" hidden>Clear all</button><button class="savedbtn" id="savedBtn" type="button" aria-pressed="false">Saved <span id="savedN">0</span></button></div>
+      <div id="list"></div>
+    </section>
+  </div>
+<div id="authv" hidden><section class="wrap auth" id="authBody"></section></div>
+<div id="emp" hidden><section class="wrap dsh" id="empBody"></section></div>
+<div id="dash" hidden><section class="wrap dsh" id="dshBody"></section></div>
+<div id="detail" hidden><section class="wrap cp dt" id="dtBody"></section></div>
+<div id="company" hidden><section class="wrap cp" id="cpBody"></section></div>
+</main>
+
+<footer><div class="wrap"><span>© <span id="copyrightYear">2026</span> OpportunityHub</span><span>Your next opportunity starts here.</span><small class="demo-footnote">Demo platform: account and application data are stored in this browser only. Do not enter real passwords or sensitive personal information.</small></div></footer>
+
+<div id="res" hidden><section class="wrap rs" id="resBody"></section></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const M=["Hybrid","Remote","Hybrid","On-site","On-site","Hybrid","Remote","Hybrid","On-site","On-site","On-site","Hybrid","Remote","Hybrid","On-site","Hybrid","Remote","On-site","Hybrid","Remote","Hybrid","Remote"];
+const D=[
+["Frontend Intern","Voltage Labs","Pune","Internship","₹25,000 / mo","3 months","React, CSS, TypeScript","Software",15,1],
+["Data Analyst Trainee","Kiln Analytics","Remote","Internship","₹18,000 / mo","6 months","SQL, Excel, Python","Data",2,5],
+["Product Design Intern","Northwind","Bengaluru","Internship","₹30,000 / mo","3 months","Figma, Prototyping, UX research","Design",23,2],
+["Associate Engineer","Arcline","Hyderabad","Full-time","₹6.5 LPA","","Java, Spring, SQL","Software",39,4],
+["Backend Intern","Paperplane","Pune","Internship","₹22,000 / mo","6 months","Node.js, PostgreSQL, APIs","Software",12,3],
+["Marketing Associate","Brightside","Mumbai","Full-time","₹4.8 LPA","","SEO, Copywriting, Analytics","Marketing",20,6],
+["Content Writing Intern","Brightside","Remote","Internship","₹10,000 / mo","2 months","Writing, SEO, Research","Marketing",9,1],
+["Machine Learning Intern","Tensorloop","Bengaluru","Internship","₹35,000 / mo","6 months","Python, PyTorch, Statistics","Data",18,2],
+["Graphic Designer","Pixelhaus","Pune","Part-time","₹15,000 / mo","","Illustrator, Figma, Branding","Design",14,7],
+["Financial Analyst Trainee","Ledgerly","Mumbai","Full-time","₹5.5 LPA","","Excel, Financial modelling, Accounting","Finance",26,8],
+["Investment Banking Intern","Ledgerly","Mumbai","Internship","₹28,000 / mo","2 months","Valuation, Excel, PowerPoint","Finance",6,4],
+["QA Engineer","Voltage Labs","Pune","Full-time","₹5 LPA","","Selenium, Testing, Python","Software",31,10],
+["Android Developer Intern","Kiln Analytics","Remote","Internship","₹20,000 / mo","3 months","Kotlin, Android, Firebase","Software",11,2],
+["UI Designer","Northwind","Bengaluru","Full-time","₹7 LPA","","Figma, Design systems, CSS","Design",35,9],
+["Social Media Intern","Pixelhaus","Pune","Internship","₹12,000 / mo","3 months","Instagram, Canva, Analytics","Marketing",8,1],
+["Business Analyst","Arcline","Hyderabad","Full-time","₹6 LPA","","SQL, Excel, Tableau","Data",28,5],
+["DevOps Intern","Paperplane","Remote","Internship","₹24,000 / mo","6 months","Docker, AWS, Linux","Software",16,6],
+["Customer Success Associate","Brightside","Pune","Part-time","₹14,000 / mo","","Communication, CRM","Marketing",13,3],
+["Data Science Trainee","Tensorloop","Pune","Full-time","₹7.5 LPA","","Python, Pandas, Machine learning","Data",44,4],
+["Audit Intern","Ledgerly","Remote","Part-time","₹9,000 / mo","","Accounting, Excel, Tally","Finance",7,2],
+["Full Stack Developer","Paperplane","Pune","Full-time","₹8 LPA","","React, Node.js, MongoDB","Software",37,1],
+["Motion Design Intern","Pixelhaus","Remote","Internship","₹16,000 / mo","3 months","After Effects, Figma, Storyboarding","Design",21,3]
+].map(([role,co,loc,type,pay,dur,sk,cat,dl,ago],id)=>({id,mode:M[id],role,co,loc,type,pay,dur,sk,cat,dl,ago,hay:(role+' '+co+' '+sk+' '+cat+' '+M[id]).toLowerCase()}));
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let SESS=null;
+try{SESS=JSON.parse(localStorage.getItem('fr-session')||'null')}catch(e){}
+let UK=SESS?SESS.email:'';
+const K=n=>'fr-'+n+':'+UK;
+const PMAX=80000,CITIES=['Pune','Mumbai','Bengaluru','Hyderabad'];
+const DEF=()=>({q:'',l:'',types:[],modes:[],cats:[],locs:[],pmin:0,pmax:PMAX,sort:'new'});
+let S=DEF();
+try{S=Object.assign(S,JSON.parse(sessionStorage.getItem('fr2')||'{}'))}catch(e){}
+const save=()=>{try{sessionStorage.setItem('fr2',JSON.stringify(S))}catch(e){}};
+const V=[];
+[...new Set(D.map(x=>x.role))].forEach(t=>V.push([t,'Role']));
+[...new Set(D.map(x=>x.co))].forEach(t=>V.push([t,'Company']));
+[...new Set(D.flatMap(x=>x.sk.split(', ')))].forEach(t=>V.push([t,'Skill']));
+
+const form=(id,one)=>`<form class="search${one?' one':''}" role="search" autocomplete="off">
+<div class="field f1"><label for="q-${id}"><small>Role, company or skill</small></label><input id="q-${id}" name="q" type="text" role="combobox" aria-expanded="false" aria-controls="sg-${id}" aria-autocomplete="list" placeholder="Frontend, Figma, Kiln Analytics"><ul class="sg" id="sg-${id}" role="listbox" hidden></ul></div>
+${one?'':`<label class="field"><small>Where</small><input name="l" type="text" placeholder="Pune, Remote"></label>
+<label class="field"><small>Opportunity type</small><select name="t"><option value="">Any type</option><option>Internship</option><option>Full-time</option><option>Part-time</option></select></label>`}
+<button class="btn" type="submit">Search</button></form>`;
+
+function bind(f){
+  const i=f.q,ul=$('.sg',f),live=f.parentElement.dataset.form==='opps';let a=-1,items=[];
+  const close=()=>{ul.hidden=true;i.setAttribute('aria-expanded','false');i.removeAttribute('aria-activedescendant');a=-1};
+  const mark=()=>{$$('li',ul).forEach((li,n)=>li.setAttribute('aria-selected',n===a));i.setAttribute('aria-activedescendant',ul.children[a].id)};
+  const open=()=>{
+    const v=i.value.trim().toLowerCase();if(!v)return close();
+    items=V.filter(x=>x[0].toLowerCase().includes(v)&&x[0].toLowerCase()!==v)
+      .sort((x,y)=>y[0].toLowerCase().startsWith(v)-x[0].toLowerCase().startsWith(v)).slice(0,6);
+    if(!items.length)return close();
+    ul.innerHTML=items.map((x,n)=>`<li role="option" id="${ul.id}-${n}">${E(x[0])}<small>${x[1]}</small></li>`).join('');
+    ul.hidden=false;i.setAttribute('aria-expanded','true');a=-1;
+  };
+  i.addEventListener('input',open);
+  if(live)i.addEventListener('input',()=>{S.q=i.value.trim();save();render(true)});
+  i.addEventListener('keydown',e=>{
+    if(ul.hidden)return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();a=e.key==='ArrowDown'?(a+1)%items.length:(a<=0?items.length-1:a-1);mark()}
+    else if(e.key==='Enter'&&a>=0){e.preventDefault();i.value=items[a][0];close();f.requestSubmit()}
+    else if(e.key==='Escape')close();
+  });
+  ul.addEventListener('mousedown',e=>{
+    const li=e.target.closest('li');if(!li)return;
+    e.preventDefault();i.value=items[$$('li',ul).indexOf(li)][0];close();f.requestSubmit();
+  });
+  i.addEventListener('blur',close);
+  f.addEventListener('submit',e=>{
+    e.preventDefault();close();S.q=f.q.value.trim();
+    if(f.l){
+      const l=f.l.value.trim(),m=l?CITIES.filter(c=>c.toLowerCase().includes(l.toLowerCase())):[];
+      const rem=/^remote/i.test(l);
+      Object.assign(S,{locs:m,l:m.length||rem?'':l,modes:rem?['Remote']:[],types:f.t.value?[f.t.value]:[],cats:[],pmin:0,pmax:PMAX});
+    }
+    S.sort=S.q?'rel':(S.sort==='rel'?'new':S.sort);
+    go();
+  });
+}
+function go(){save();if(location.hash==='#opportunities')route();else location.hash='opportunities'}
+function sync(){$('[data-form=opps] form').q.value=S.q;$('#sort').value=S.sort}
+
+const G={
+"Voltage Labs":["#39ff6a",'<path d="M13 2 5 13h5l-1 9 9-12h-6z"/>'],
+"Kiln Analytics":["#6cc4ff",'<rect x="3" y="13" width="4" height="8"/><rect x="10" y="8" width="4" height="13"/><rect x="17" y="3" width="4" height="18"/>'],
+"Northwind":["#f4f6f2",'<path d="M12 2l8 19-8-5-8 5z"/>'],
+"Arcline":["#b79bff",'<path d="M3 20a9 9 0 0 1 18 0" fill="none" stroke="currentColor" stroke-width="3.5"/>'],
+"Paperplane":["#ff7a59",'<path d="M2 11 22 2l-7 20-4-8z"/>'],
+"Brightside":["#ffe14d",'<circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2" fill="none"/>'],
+"Tensorloop":["#39ff6a",'<circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="3.5"/>'],
+"Pixelhaus":["#f4f6f2",'<rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8" opacity=".45"/><rect x="3" y="13" width="8" height="8" opacity=".45"/><rect x="13" y="13" width="8" height="8"/>'],
+"Ledgerly":["#ffe14d",'<rect x="3" y="4" width="18" height="3.5"/><rect x="3" y="10.5" width="12" height="3.5"/><rect x="3" y="17" width="16" height="3.5"/>']};
+const logo=co=>{const[c,g]=G[co];return`<div class="logo" style="color:${c}"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">${g}</svg></div>`};
+const BM='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+const ld=k=>{try{return new Set(JSON.parse(localStorage.getItem(k)||'[]'))}catch(e){return new Set()}};
+const st=(k,v)=>{try{localStorage.setItem(k,JSON.stringify([...v]))}catch(e){}};
+const SAVED=ld(K('saved')),APPLIED=ld(K('applied'));
+let showSaved=false;
+
+function when(d){
+  if(d<=1)return'Closes tomorrow';
+  return`Closes in ${d} days`;
+}
+const post=a=>a<=0?'Posted today':a<=1?'Posted yesterday':`Posted ${a} days ago`;
+function card(x,n,still){
+  const [amt,per]=x.pay.includes(' / mo')?[x.pay.replace(' / mo',''),'per month']:[x.pay,'per annum'];
+  const sv=SAVED.has(x.id),ap=APPLIED.has(x.id),fresh=x.ago<=2;
+  return`<article class="card${fresh?' fresh':''}" data-id="${x.id}" style="--i:${Math.min(n,12)}${still?';animation:none':''}">
+${logo(x.co)}
+<div class="body"><a class="co" href="#company-${slug(x.co)}">${E(x.co)}</a><h3><a class="cl" href="#role-${x.id}">${E(x.role)}</a>${fresh?'<span class="new">New</span>':''}</h3><div class="tags">${x.sk.split(', ').slice(0,4).map(t=>`<span>${E(t)}</span>`).join('')}</div></div>
+<div class="facts"><b>${x.loc==='Remote'?'Anywhere in India':E(x.loc)}</b><span class="mode" data-m="${x.mode}">${x.mode}</span><span class="m">${x.type}${x.dur?', '+x.dur:''}</span></div>
+<div class="payc"><b>${amt}</b><span>${per}</span><p class="post">${post(x.ago)}</p>${x.dl<=3?`<em>${when(x.dl)}</em>`:''}</div>
+<div class="act"><button class="bm" type="button" aria-pressed="${sv}" aria-label="Save ${E(x.role)} at ${E(x.co)}">${BM}</button><button class="btn apply${ap?' done':''}" type="button">${ap?'Applied ✓':'Apply'}</button></div>
+</article>`;
+}
+function cnt(){$('#savedN').textContent=SAVED.size;$('#savedBtn').setAttribute('aria-pressed',showSaved)}
+
+const FIL=[['types','Type',['Internship','Full-time','Part-time'],x=>x.type],
+ ['modes','Work mode',['Remote','Hybrid','On-site'],x=>x.mode],
+ ['cats','Category',['Software','Data','Design','Marketing','Finance'],x=>x.cat],
+ ['locs','Location',CITIES,x=>x.loc]];
+D.forEach(x=>x.m=x.pay.includes(' / mo')?parseInt(x.pay.replace(/\D/g,'')):Math.round(parseFloat(x.pay.replace('₹',''))*1e5/12));
+const k=n=>'₹'+n/1000+'k',inr=n=>'₹'+n.toLocaleString('en-IN');
+const payOn=()=>S.pmin>0||S.pmax<PMAX;
+const payText=()=>S.pmin>0&&S.pmax<PMAX?`${k(S.pmin)}–${k(S.pmax)}`:S.pmin>0?`${k(S.pmin)}+`:`up to ${k(S.pmax)}`;
+const CH='<svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>';
+
+function match(x,skip,terms){
+  if(!terms.every(t=>x.hay.includes(t)))return false;
+  if(S.l&&!x.loc.toLowerCase().includes(S.l.toLowerCase()))return false;
+  for(const [g,,,f] of FIL)if(g!==skip&&S[g].length&&!S[g].includes(f(x)))return false;
+  if(skip!=='pay'&&(x.m<S.pmin||(S.pmax<PMAX&&x.m>S.pmax)))return false;
+  return !showSaved||SAVED.has(x.id);
+}
+function score(x,terms){
+  let n=0;
+  for(const t of terms){
+    if(x.role.toLowerCase().includes(t))n+=5;
+    if(x.sk.toLowerCase().includes(t))n+=3;
+    if(x.co.toLowerCase().includes(t))n+=3;
+    if(x.cat.toLowerCase().includes(t))n+=1;
+    if(x.mode.toLowerCase()===t)n+=1;
+  }
+  return n;
+}
+function buildFilters(){
+  $('#filters').innerHTML=FIL.map(([g,label,opts])=>`<div class="fg" data-g="${g}"><button class="fbtn" type="button" aria-haspopup="true" aria-expanded="false">${label}<span class="n" hidden></span>${CH}</button><div class="pop" hidden>${opts.map(o=>`<label class="opt"><input type="checkbox" value="${o}"><span>${o}</span><small></small></label>`).join('')}</div></div>`).join('')
+  +`<div class="fg" data-g="pay"><button class="fbtn" type="button" aria-haspopup="true" aria-expanded="false">Pay<span class="n" hidden></span>${CH}</button><div class="pop pay" hidden>
+<label>Minimum<output id="omin"></output><input type="range" id="rmin" min="0" max="${PMAX}" step="5000"></label>
+<label>Maximum<output id="omax"></output><input type="range" id="rmax" min="0" max="${PMAX}" step="5000"></label>
+<p>Per month. Annual salaries are converted, so ₹6 LPA counts as ₹50,000.</p></div></div>`;
+}
+function updateFilters(terms){
+  FIL.forEach(([g,,opts,f])=>{
+    const fg=$(`.fg[data-g=${g}]`);
+    $$('.opt',fg).forEach((l,i)=>{
+      const o=opts[i],n=D.filter(x=>match(x,g,terms)&&f(x)===o).length,c=S[g].includes(o);
+      $('input',l).checked=c;$('small',l).textContent=n;l.classList.toggle('zero',!n&&!c);
+    });
+    const b=$('.fbtn',fg),n=$('.n',b);n.hidden=!S[g].length;n.textContent=S[g].length;b.classList.toggle('on',S[g].length>0);
+  });
+  const b=$('.fg[data-g=pay] .fbtn'),n=$('.n',b);
+  n.hidden=!payOn();if(payOn())n.textContent=payText();b.classList.toggle('on',payOn());
+  $('#rmin').value=S.pmin;$('#rmax').value=S.pmax;
+  $('#omin').textContent=S.pmin?inr(S.pmin):'Any';
+  $('#omax').textContent=S.pmax<PMAX?inr(S.pmax):'No limit';
+}
+function render(still){
+  const terms=S.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const cmp={new:(a,b)=>a.ago-b.ago,dl:(a,b)=>a.dl-b.dl||a.ago-b.ago,rel:(a,b)=>score(b,terms)-score(a,terms)||a.ago-b.ago};
+  const r=D.filter(x=>match(x,null,terms)).sort(cmp[S.sort]||cmp.new);
+  $('#count').textContent=r.length+(r.length===1?' opportunity':' opportunities');
+  const tags=[];
+  if(S.q)tags.push(['q','','“'+S.q+'”']);
+  if(S.l)tags.push(['l','',S.l]);
+  FIL.forEach(([g])=>S[g].forEach(v=>tags.push([g,v,v])));
+  if(payOn())tags.push(['pay','',payText()+' / mo']);
+  $('#active').innerHTML=tags.map(([k,v,t])=>`<span class="tag">${E(t)}<button type="button" data-k="${k}" data-v="${E(v)}" aria-label="Remove filter ${E(t)}">×</button></span>`).join('');
+  $('#clearAll').hidden=!tags.length;
+  $('#list').innerHTML=r.length?r.map((x,n)=>card(x,n,still)).join('')
+    :showSaved&&!SAVED.size?`<div class="empty"><h3>Nothing saved yet</h3><p>Tap the bookmark on any role to keep it here for later.</p><button class="btn" type="button" id="clear">Browse all</button></div>`
+    :`<div class="empty"><h3>No matches for those filters</h3><p>Try removing a filter or searching with fewer words.</p><button class="btn" type="button" id="clear">Clear all</button></div>`;
+  cnt();updateFilters(terms);
+}
+function clearAll(){S=Object.assign(DEF(),{sort:S.sort});showSaved=false;save();sync();render(true)}
+function route(){
+  const h=location.hash,o=h==='#opportunities',c=h.startsWith('#company-')?CO.find(x=>x.slug===h.slice(9)):null,r=h.startsWith('#role-')?D[+h.slice(6)]:null;
+  const dtab=(h==='#dashboard'||h.startsWith('#dashboard-'))&&TABS.some(t=>t[0]===h.slice(11))?h.slice(11):null;
+  const au=AUTHV.includes(h.slice(1))?h.slice(1):null,em=h==='#employer';
+  const to=x=>{location.hash=x};
+  if(au&&SESS){to(SESS.role==='employer'?'employer':'dashboard');return}
+  if(dtab!==null&&!isStudent()){if(SESS)to('employer');else{FLASH='Please log in to see your dashboard.';to('login')}return}
+  if(em&&!isEmployer()){if(SESS)to('dashboard');else{FLASH='Please log in to see your dashboard.';to('login')}return}
+  if(au==='reset-password'&&!resetEmail){to('forgot-password');return}
+  $('#home').hidden=o||!!c||!!r||dtab!==null||!!au||em;$('#opps').hidden=!o;$('#company').hidden=!c;$('#detail').hidden=!r;$('#dash').hidden=dtab===null;$('#authv').hidden=!au;$('#emp').hidden=!em;
+  $$('.links a').forEach(a=>{
+    const on=(o&&a.dataset.t&&a.dataset.t===S.types.join(','))||(a.dataset.nav==='co'&&!!c);
+    on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  });
+  if(o){sync();render();$('#oppTitle').focus({preventScroll:true})}
+  if(c){renderCompany(c);$('#cpName').focus({preventScroll:true})}
+  if(r){trackView(r.id);renderDetail(r);$('#dtName').focus({preventScroll:true})}
+  if(dtab!==null){renderDash(dtab);const t=$('#dshTitle');if(t)t.focus({preventScroll:true})}
+  if(au){renderAuthView(au);window.scrollTo(0,0);return}
+  if(em){renderEmployer();const t=$('#empT');if(t)t.focus({preventScroll:true})}
+  if(pendingSec&&dtab!==null)scrollSec();
+  else if(h==='#companies'&&!o&&!c&&!r&&dtab===null&&!em)$('#companies').scrollIntoView();else window.scrollTo(0,0);
+}
+
+$$('.slot').forEach(s=>{s.innerHTML=form(s.dataset.form,s.dataset.form==='opps');bind(s.firstElementChild)});
+buildFilters();
+const mobileMenuBtn=$('#mobileMenuBtn'),mobileLinks=$('#mobileLinks');
+const closeMobileMenu=()=>{if(!mobileMenuBtn||!mobileLinks)return;mobileLinks.hidden=true;mobileMenuBtn.setAttribute('aria-expanded','false')};
+mobileMenuBtn?.addEventListener('click',()=>{const open=mobileLinks.hidden;mobileLinks.hidden=!open;mobileMenuBtn.setAttribute('aria-expanded',String(open))});
+mobileLinks?.addEventListener('click',e=>{if(e.target.closest('a'))closeMobileMenu()});
+document.addEventListener('click',e=>{if(mobileLinks&&!mobileLinks.hidden&&!e.target.closest('nav'))closeMobileMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileMenu()});
+$$('a[data-t]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();closeMobileMenu();S=Object.assign(DEF(),{types:a.dataset.t?a.dataset.t.split(','):[]});go()}));
+$$('.popular button').forEach(b=>b.addEventListener('click',()=>{S=Object.assign(DEF(),{q:b.dataset.q,sort:'rel'});go()}));
+
+const closePops=()=>$$('.fbtn').forEach(b=>{b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true});
+$('#filters').addEventListener('click',e=>{
+  const b=e.target.closest('.fbtn');if(!b)return;
+  const was=b.getAttribute('aria-expanded')==='true';closePops();
+  if(!was){b.setAttribute('aria-expanded','true');b.nextElementSibling.hidden=false}
+});
+$('#filters').addEventListener('change',e=>{
+  const t=e.target;if(t.type!=='checkbox')return;
+  const a=S[t.closest('.fg').dataset.g],i=a.indexOf(t.value);
+  i<0?a.push(t.value):a.splice(i,1);save();render(true);
+});
+$('#filters').addEventListener('input',e=>{
+  if(e.target.type!=='range')return;
+  let lo=+$('#rmin').value,hi=+$('#rmax').value;
+  if(lo>hi){e.target.id==='rmin'?hi=lo:lo=hi}
+  S.pmin=lo;S.pmax=hi;save();render(true);
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.fg'))closePops()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePops()});
+$('#sort').addEventListener('change',e=>{S.sort=e.target.value;save();render(true)});
+$('#clearAll').addEventListener('click',clearAll);
+$('#active').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const k=b.dataset.k,v=b.dataset.v;
+  if(Array.isArray(S[k]))S[k]=S[k].filter(x=>x!==v);
+  else if(k==='pay'){S.pmin=0;S.pmax=PMAX}
+  else S[k]='';
+  save();sync();render(true);
+});
+function cardClick(e){
+  if(e.target.id==='clear'){clearAll();return}
+  const c=e.target.closest('.card');if(!c)return;const id=+c.dataset.id;
+  const bm=e.target.closest('.bm');
+  if(bm){
+    const on=!SAVED.has(id);on?SAVED.add(id):SAVED.delete(id);st(K('saved'),SAVED);
+    bm.classList.remove('pop');void bm.offsetWidth;bm.classList.add('pop');syncActs();cnt();
+    if(!on&&showSaved&&e.currentTarget.id==='list'){c.classList.add('out');setTimeout(()=>render(true),220)}
+    return;
+  }
+  const ap=e.target.closest('.apply');
+  if(ap&&!ap.classList.contains('done')){if(!needStudent())return;applyId(id);syncActs()}
+}
+$('#list').addEventListener('click',cardClick);
+$('#dtBody').addEventListener('click',cardClick);
+$('#savedBtn').addEventListener('click',()=>{showSaved=!showSaved;render(true)});
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const CO=[
+{n:"Voltage Labs",g:"Software",ind:"EV charging software",hq:"Pune",f:2017,sz:"150–200 people",d:"Software that runs smart EV charging networks across Indian cities.",
+ ab:["Voltage Labs builds the platform that charging operators use to monitor stations, set pricing and settle payments. Its software now manages more than 3,000 chargers across Pune, Mumbai and Bengaluru.","Interns join small product squads of four to six people, ship to production in their first month and get a weekly review with a senior engineer."]},
+{n:"Kiln Analytics",g:"Data & AI",ind:"Retail analytics",hq:"Bengaluru (remote-first)",f:2019,sz:"80–100 people",d:"Turns messy retail data into dashboards that store managers actually use.",
+ ab:["Kiln Analytics helps mid-sized retail chains understand footfall, stock and pricing. The team works remotely across India and meets in person twice a year.","Trainees start on a real client dataset in week one and present their findings to the client before their first review."]},
+{n:"Northwind",g:"Design",ind:"Product design studio",hq:"Bengaluru",f:2016,sz:"50–70 people",d:"A product design studio shaping apps for health and travel startups.",
+ ab:["Northwind designs and tests mobile and web products with founders, from the first sketch to launch. The studio holds a design critique every Friday, and interns present from their second week.","Design interns work on live client projects and leave with at least one shipped case study for their portfolio."]},
+{n:"Arcline",g:"Software",ind:"Supply-chain software",hq:"Hyderabad",f:2012,sz:"400–500 people",d:"Builds supply-chain software used by manufacturers across South Asia.",
+ ab:["Arcline’s platform tracks orders, inventory and shipments for more than 600 manufacturers. Engineering and analytics teams sit together in Hyderabad.","New graduates join a six-month rotation across backend, data and customer engineering before choosing a team."]},
+{n:"Paperplane",g:"Software",ind:"Developer platform",hq:"Pune",f:2020,sz:"60–80 people",d:"An API platform for sending transactional email and notifications.",
+ ab:["Paperplane powers the order confirmations, password resets and alerts that apps send to their users. The team is small, so interns own whole features rather than single tickets.","Engineering is hybrid, with a Pune office and a remote team that covers late hours for global customers."]},
+{n:"Brightside",g:"Marketing",ind:"Growth marketing agency",hq:"Mumbai",f:2015,sz:"100–120 people",d:"A growth marketing agency working with consumer brands and D2C startups.",
+ ab:["Brightside plans and runs paid, social and content campaigns for more than 80 consumer brands. Teams are organised around clients and share one creative studio.","Associates and interns manage a small campaign budget of their own within their first quarter, with weekly coaching from a team lead."]},
+{n:"Tensorloop",g:"Data & AI",ind:"Applied machine learning",hq:"Bengaluru (Pune office)",f:2021,sz:"50–60 people",d:"Applied machine learning for logistics and demand forecasting.",
+ ab:["Tensorloop builds forecasting models that help logistics firms plan routes and warehouse stock. The research team shares internal notes every two weeks.","Interns own a scoped model from data cleaning to evaluation and present the results to the whole company at the end of the term."]},
+{n:"Pixelhaus",g:"Design",ind:"Creative studio",hq:"Pune",f:2018,sz:"30–40 people",d:"Brand identity, motion and social design for startups and music labels.",
+ ab:["Pixelhaus is a creative studio that designs logos, launch campaigns and short motion pieces. Projects are quick, usually two to six weeks, so newcomers see their work through to delivery.","Part-time and intern roles suit students: schedules are flexible around classes and exams."]},
+{n:"Ledgerly",g:"Finance",ind:"Financial services",hq:"Mumbai",f:2016,sz:"200–250 people",d:"Accounting software and advisory for growing businesses.",
+ ab:["Ledgerly combines bookkeeping software with an advisory team that helps small and mid-sized companies with audits, funding and valuation work.","Interns and trainees rotate through audit, analysis and advisory teams and are mentored by chartered accountants."]}
+];
+CO.forEach(c=>c.slug=slug(c.n));
+const pp=x=>x.pay.includes(' / mo')?[x.pay.replace(' / mo',''),'per month']:[x.pay,'per annum'];
+const dt=d=>new Date(Date.now()+d*864e5).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const opn=n=>D.filter(x=>x.co===n).length;
+
+// Company discovery (home)
+$('#coGrid').innerHTML=CO.map(c=>`<a class="cot" data-g="${c.g}" href="#company-${c.slug}">
+<div class="cot-top">${logo(c.n)}<span class="ind">${E(c.ind)}</span></div>
+<h3>${E(c.n)}</h3><p>${E(c.d)}</p>
+<div class="cot-foot"><span>${E(c.hq.split(' (')[0])}</span><b>${opn(c.n)} open roles</b></div></a>`).join('');
+const GR=['All',...new Set(CO.map(c=>c.g))];
+$('#gchips').innerHTML=GR.map((g,i)=>`<button type="button" aria-pressed="${i===0}" data-g="${g}">${E(g)}</button>`).join('');
+function coFilter(g){
+  let n=0;
+  $$('#coGrid .cot').forEach(t=>{const on=g==='All'||t.dataset.g===g;t.hidden=!on;if(on)n++});
+  $('#coCount').textContent=n+(n===1?' company':' companies')+' hiring';
+  $$('#gchips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));
+}
+$('#gchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)coFilter(b.dataset.g)});
+coFilter('All');
+
+// Company profile page
+function renderCompany(c){
+  const L=D.filter(x=>x.co===c.n),sk={};
+  L.forEach(x=>x.sk.split(', ').forEach(t=>sk[t]=(sk[t]||0)+1));
+  const skills=Object.entries(sk).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  const types=[...new Set(L.map(x=>x.type))],modes=[...new Set(L.map(x=>x.mode))];
+  const op=x=>{const [amt,per]=pp(x);return`<div class="op"><div class="op-t"><h3>${E(x.role)}${x.ago<=2?'<span class="new">New</span>':''}</h3><div class="tags">${x.sk.split(', ').map(t=>`<span>${E(t)}</span>`).join('')}</div></div>
+<div class="op-m"><span class="mode" data-m="${x.mode}">${x.mode}</span><span>${x.loc==='Remote'?'Remote, India':E(x.loc)}</span><span>${x.type}${x.dur?', '+x.dur:''}</span></div>
+<div class="op-p"><b>${amt}</b><span>${per}</span>${x.dl<=3?`<em>${when(x.dl)}</em>`:`<small>Apply by ${dt(x.dl)}</small>`}</div>
+<a class="more" href="#role-${x.id}">View opportunity →</a></div>`};
+  $('#cpBody').innerHTML=`<nav class="crumb" aria-label="Breadcrumb"><a href="#companies">Companies</a><span>/</span>${E(c.n)}</nav>
+<header class="cp-head">${logo(c.n)}<div><h1 id="cpName" tabindex="-1">${E(c.n)}</h1><p class="cp-tag">${E(c.d)}</p>
+<div class="cp-meta"><span>${E(c.ind)}</span><span>${E(c.hq)}</span><span class="hire"><i></i>${L.length} open ${L.length===1?'role':'roles'}</span></div></div></header>
+<div class="cp-cols"><div>
+<h2 class="k">Overview</h2>${c.ab.map(t=>`<p class="ov">${E(t)}</p>`).join('')}
+<h2 class="k">Skills they hire for</h2><div class="tags big">${skills.map(([t,n])=>`<span>${E(t)}${n>1?`<b>${n}</b>`:''}</span>`).join('')}</div>
+<h2 class="k">Open positions</h2><div>${L.map(op).join('')}</div>
+</div>
+<aside class="cp-side"><h2 class="k">Company information</h2><dl>
+<div><dt>Industry</dt><dd>${E(c.ind)}</dd></div><div><dt>Headquarters</dt><dd>${E(c.hq)}</dd></div><div><dt>Founded</dt><dd>${c.f}</dd></div><div><dt>Company size</dt><dd>${c.sz}</dd></div><div><dt>Hiring for</dt><dd>${types.join(', ')}</dd></div><div><dt>Work modes</dt><dd>${modes.join(', ')}</dd></div></dl>
+<a class="btn" href="#opportunities" data-co="${E(c.n)}">View all ${L.length} in listings</a></aside></div>`;
+}
+
+// ---- Opportunity details ----
+const RL=[
+["Help build the operator dashboard that charging network teams use every day to track stations, sessions and payments.",["Build responsive React components from design files","Fix interface bugs and improve page load times","Write unit tests for new screens","Join code reviews and weekly demos"]],
+["Work with retail clients’ sales and footfall data to find what drives stock and pricing decisions.",["Clean and combine sales, stock and footfall datasets","Write SQL queries and build weekly dashboards","Summarise findings in short, client-ready notes","Check data quality and document assumptions"]],
+["Support the design team on live client products, from early research to final screens.",["Sketch flows and build wireframes in Figma","Run short usability tests and note the findings","Turn feedback into updated prototypes","Prepare handoff files for developers"]],
+["Join the platform team that builds the order and shipment tracking services manufacturers rely on.",["Develop and maintain Java services using Spring","Write SQL for reports and fix data issues","Take part in design discussions and code reviews","Support releases and look into production issues"]],
+["Own a small feature in the email delivery API, from design through to release.",["Build and document REST endpoints in Node.js","Design PostgreSQL tables and queries","Add tests and monitoring for new features","Review delivery failures with the support team"]],
+["Plan and run campaigns for consumer brands across search, social and email.",["Plan monthly content calendars with account leads","Write ad copy, landing pages and email campaigns","Track campaign metrics and report every week","Research keywords and optimise pages for SEO"]],
+["Write blogs, scripts and social copy for a mix of direct-to-consumer brands.",["Research topics and write 800 to 1,200 word articles","Edit drafts to match each client’s brand guidelines","Optimise posts for search keywords","Repurpose long articles into social posts"]],
+["Build and evaluate a forecasting model that predicts warehouse demand for a logistics client.",["Clean and explore time-series data in Python","Train and compare baseline and PyTorch models","Evaluate results and document the findings","Present the model to the team at the end of the term"]],
+["Design brand and social assets for startups and music labels, around your class schedule.",["Create logos, posters and social graphics","Adapt a brand’s look across different formats","Prepare print-ready and web-ready export files","Share assets with the motion team"]],
+["Support the advisory team with financial models, reports and client reviews.",["Build and update Excel financial models","Prepare monthly management reports","Reconcile accounts and flag differences","Support audit and compliance reviews"]],
+["Work with the valuation team on company valuations and funding pitches.",["Collect financial data and build valuation models","Prepare pitch decks in PowerPoint","Research industries and comparable companies","Check numbers and formatting before client delivery"]],
+["Make sure every release of the charging platform works across devices and real charger hardware.",["Write and maintain automated tests with Selenium","Run manual test cycles before releases","Log clear, reproducible bug reports","Work with developers to verify fixes"]],
+["Help build the Android app that store managers use to see daily performance.",["Build new screens in Kotlin","Connect screens to APIs and Firebase","Fix crashes and improve app speed","Write tests and take part in code reviews"]],
+["Design polished interfaces and look after the design system for client products.",["Design high-fidelity screens in Figma","Maintain and extend the design system","Review developer builds against the designs","Run design critiques with the team"]],
+["Plan and publish content for the studio and a few client accounts.",["Create posts and short reels in Canva","Schedule content and reply to comments","Track reach and engagement every week","Research trends and suggest content ideas"]],
+["Turn customer and operations data into reports that help product and delivery teams decide what to build.",["Gather requirements from customers and internal teams","Write SQL queries and build Tableau dashboards","Document processes and report on delivery metrics","Present insights in weekly reviews"]],
+["Help keep the email platform fast and reliable as traffic grows.",["Containerise services with Docker","Maintain build and deploy pipelines on AWS","Monitor uptime and respond to alerts","Write runbooks for common issues"]],
+["Support client accounts by answering queries and keeping campaigns on track.",["Respond to client emails and requests","Update the CRM after each client conversation","Prepare weekly status updates for account leads","Flag issues early to the campaign team"]],
+["Join the data science team that builds forecasting models for logistics clients.",["Prepare datasets and engineer features with Pandas","Train and tune machine learning models","Validate results against real client data","Document models and share what you learn with the team"]],
+["Assist the audit team with documentation and checks for small-business clients.",["Check invoices and ledgers against records","Maintain working papers in Excel","Use Tally to verify client accounts","Prepare summaries for the audit lead"]],
+["Build features across the customer dashboard and the API behind it.",["Build React interfaces and Node.js services","Model data in MongoDB and write APIs","Write tests and review teammates’ code","Own features from planning through to release"]],
+["Create short animated pieces for launches, social campaigns and music releases.",["Animate logos and titles in After Effects","Build storyboards and style frames in Figma","Export versions for social and web","Work with designers on timing and sound"]]
+];
+const DEG={Software:"B.Tech or BE in Computer Science, IT or a related field (BCA and MCA students are also welcome)",Data:"B.Tech, BSc or MSc in Computer Science, Statistics, Mathematics or a related field",Design:"Any discipline; a portfolio or a few sample projects is required",Marketing:"Any degree; BMS, BBA or Mass Communication preferred",Finance:"B.Com, BBA, BMS, MBA Finance or CA Inter"};
+const elig=x=>[DEG[x.cat],
+  x.type==='Full-time'?'Graduating in 2026 or 2027, or a graduate with up to one year of experience':x.type==='Part-time'?'Currently enrolled in college and able to work about 20 hours a week around classes':`Currently enrolled in college and available for the full ${x.dur}`,
+  x.mode==='Remote'?'A reliable internet connection and a quiet place to work, and comfortable collaborating asynchronously':x.mode==='Hybrid'?`Able to work from the ${x.loc} office about three days a week`:`Based in, or ready to move to, ${x.loc}`,
+  `Working knowledge of ${x.sk.split(', ').slice(0,2).join(' and ')}; projects and coursework count`];
+const ben=x=>{
+  const [amt]=pp(x),b=[];
+  if(x.type==='Full-time')b.push(`Annual package of ${amt}`,'Health insurance from day one','Yearly learning budget for courses and events','Paid leave and public holidays');
+  else if(x.type==='Internship')b.push(`Monthly stipend of ${amt}`,'Internship certificate and a letter of recommendation for strong performance','Regular mentoring from a senior teammate',x.dur==='6 months'?'Chance of a pre-placement offer for top performers':'Real work you can add to your portfolio');
+  else b.push(`Monthly pay of ${amt} for about 20 hours a week`,'Flexible hours around classes and exams','Experience certificate after three months');
+  b.push(x.mode==='Remote'?'Work from anywhere in India':x.mode==='Hybrid'?'Flexible hybrid schedule':`Work from the ${x.loc} office with the full team`);
+  return b;
+};
+const ul=a=>`<ul class="dlist">${a.map(t=>`<li>${E(t)}</li>`).join('')}</ul>`;
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
+function syncActs(){
+  $$('[data-act=save]').forEach(b=>{const on=SAVED.has(+b.dataset.id);b.setAttribute('aria-pressed',on);const l=$('span',b);if(l)l.textContent=on?'Saved':'Save Opportunity'});
+  $$('[data-act=apply]').forEach(b=>{const on=APPLIED.has(+b.dataset.id);b.classList.toggle('done',on);b.textContent=on?'Applied ✓':'Apply Now'});
+  $$('.card').forEach(c=>{
+    const id=+c.dataset.id,a=$('.apply',c);
+    $('.bm',c).setAttribute('aria-pressed',SAVED.has(id));
+    a.classList.toggle('done',APPLIED.has(id));a.textContent=APPLIED.has(id)?'Applied ✓':'Apply';
+  });
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const id=+b.dataset.id;
+  if(b.dataset.act==='save'){
+    const on=!SAVED.has(id);on?SAVED.add(id):SAVED.delete(id);st(K('saved'),SAVED);
+    toast(on?'Saved to your bookmarks':'Removed from your bookmarks');
+  }else if(APPLIED.has(id)){toast('You’ve already applied to this role');return}
+  else{if(!needStudent())return;applyId(id);toast('Marked as applied')}
+  syncActs();cnt();
+});
+function renderDetail(x){
+  const c=CO.find(k=>k.n===x.co),[amt,per]=pp(x),R=x.cu?[x.cu.desc,x.cu.resp]:RL[x.id],n=opn(x.co),fresh=x.ago<=2,soon=x.dl<=3;
+  const sv=SAVED.has(x.id),ap=APPLIED.has(x.id);
+  const loc=x.loc==='Remote'?'Remote, India':x.loc;
+  const apply=`<button class="btn apply big${ap?' done':''}" type="button" data-act="apply" data-id="${x.id}">${ap?'Applied ✓':'Apply Now'}</button>`;
+  const save=`<button class="btn ghost big" type="button" data-act="save" data-id="${x.id}" aria-pressed="${sv}">${BM}<span>${sv?'Saved':'Save Opportunity'}</span></button>`;
+  const how=x.mode==='Remote'?'You can work from anywhere in India.':x.mode==='Hybrid'?`The team works from the ${x.loc} office part of the week.`:`The team works together from the ${x.loc} office.`;
+  const kind=x.type==='Internship'?'internship':x.type.toLowerCase()+' role';
+  const sim=D.filter(y=>y.id!==x.id).map(y=>({y,s:(y.cat===x.cat)*4+(y.type===x.type)*2+(y.mode===x.mode)+(y.co===x.co)}))
+    .sort((a,b)=>b.s-a.s||a.y.ago-b.y.ago).slice(0,3).map(o=>o.y);
+  $('#dtBody').innerHTML=`<nav class="crumb" aria-label="Breadcrumb"><a href="#opportunities">Opportunities</a><span>/</span><a href="#company-${c.slug}">${E(x.co)}</a><span>/</span>${E(x.role)}</nav>
+<header class="cp-head">${logo(x.co)}<div><h1 id="dtName" tabindex="-1">${E(x.role)}</h1>
+<p class="cp-tag"><a href="#company-${c.slug}">${E(x.co)}</a><span>${E(c.ind)}</span></p>
+<div class="cp-meta">${fresh?'<span class="new">New</span>':''}<span class="smp">${x.cu?'Live listing':'Sample listing'}</span><span>${post(x.ago)}</span>${soon?`<span class="soon">${when(x.dl)}</span>`:''}</div></div></header>
+<dl class="dfacts">
+<div><dt>Location</dt><dd>${E(loc)}</dd></div>
+<div><dt>Work mode</dt><dd><span class="mode" data-m="${x.mode}">${x.mode}</span></dd></div>
+<div><dt>Employment type</dt><dd>${x.type}<small>${x.dur||(x.type==='Full-time'?'Permanent':'About 20 hrs a week')}</small></dd></div>
+<div><dt>${x.type==='Full-time'?'Salary':'Stipend'}</dt><dd>${amt}<small>${per}</small></dd></div>
+<div><dt>Apply by</dt><dd class="${soon?'soon':''}">${dt(x.dl)}<small>${soon?when(x.dl):'Applications open'}</small></dd></div>
+<div><dt>Posted</dt><dd>${x.ago<1?'Today':x.ago<=1?'Yesterday':x.ago+' days ago'}<small>${x.cat}</small></dd></div>
+</dl>
+<div class="dcols"><div>
+<section class="dsec"><h2>About the Role</h2><p class="ov">${E(R[0])}</p><p class="ov">${E(x.co)} is hiring a ${E(x.role)} for its ${x.loc==='Remote'?'remote':E(x.loc)} team. This is a ${x.dur?x.dur.replace(' months','-month')+' ':''}${kind}. ${E(how)}</p></section>
+<section class="dsec"><h2>Responsibilities</h2>${ul(R[1])}</section>
+<section class="dsec"><h2>Eligibility Criteria</h2>${ul(x.cu&&x.cu.elig.length?x.cu.elig:elig(x))}</section>
+<section class="dsec"><h2>Required Skills</h2><div class="tags big">${x.sk.split(', ').map(t=>`<span>${E(t)}</span>`).join('')}</div></section>
+<section class="dsec"><h2>Benefits</h2>${ul(x.cu&&x.cu.ben.length?x.cu.ben:ben(x))}</section>
+<section class="dsec"><h2>About the Company</h2><p class="ov">${E(c.ab[0])}</p>
+<div class="cinfo"><span>${E(c.ind)}</span><span>${E(c.hq)}</span><span>Founded ${c.f}</span><span>${c.sz}</span></div>
+<div class="clinks"><a class="more" href="#company-${c.slug}">View company profile →</a><a class="more" href="#opportunities" data-co="${E(x.co)}">All ${n} openings at ${E(x.co)} →</a></div></section>
+</div>
+<aside class="cp-side apply-card"><div class="ap-pay"><b>${amt}</b><span>${per}</span></div>
+<p class="ap-dl${soon?' soon':''}">${soon?when(x.dl):'Apply by '+dt(x.dl)}</p>${apply}${save}
+<p class="ap-note">${post(x.ago)}. ${n} open ${n===1?'role':'roles'} at ${E(x.co)}.</p></aside></div>
+<h2 class="simh">Similar opportunities</h2><div id="similar">${sim.map((y,i)=>card(y,i,false)).join('')}</div>
+<div class="dbar"><button class="bm" type="button" data-act="save" data-id="${x.id}" aria-pressed="${sv}" aria-label="Save opportunity">${BM}</button>${apply.replace(' big','')}</div>`;
+}
+
+$('#latestRows').innerHTML=[0,1,2,3].map(i=>{const x=D[i];return`<a class="row" href="#role-${x.id}"><div class="mark">${E(x.co[0])}</div><div><h3>${E(x.role)}${x.ago<=2?'<span class="new">New</span>':''}</h3><p>${E(x.co)}</p></div><div class="m loc">${E(x.loc)}</div><div class="m type">${x.type}${x.dur?', '+x.dur:''}</div><div class="pay">${x.pay}</div><div class="m dl${x.dl<=3?' soon':''}">${x.dl<=3?when(x.dl):'Apply by '+dt(x.dl)}</div></a>`}).join('');
+
+// ---- Student dashboard (sample data, stored in this browser) ----
+const DEFP={name:"Riya Kulkarni",email:"riya.kulkarni@example.com",phone:"",city:"Pune",
+ edu:[{deg:"B.Tech, Information Technology",col:"Sahyadri Institute of Technology, Pune",yr:"2024 – 2028",gpa:"8.4 CGPA"}],
+ skills:["Python","SQL","Excel","Figma","CSS","Statistics"],
+ exp:[{role:"Web developer, college tech club",org:"Tech Club",dur:"Jan 2026 – Mar 2026",desc:"Built the club’s event registration site with HTML, CSS and JavaScript."}],
+ resume:null,links:{portfolio:"",github:"github.com/riya-kulkarni",linkedin:""}};
+let P=JSON.parse(JSON.stringify(DEFP));
+const saveP=()=>{try{localStorage.setItem(K('profile'),JSON.stringify(P))}catch(e){}};
+const SEED={
+0:{s:'Under Review',d:6,h:[['Applied',6],['Under Review',3]]},
+1:{s:'Applied',d:2,h:[['Applied',2]]},
+7:{s:'Interview',d:12,h:[['Applied',12],['Under Review',9],['Shortlisted',6],['Interview',2,'Video call with the ML team, about 45 minutes']]},
+12:{s:'Offer',d:20,h:[['Applied',20],['Under Review',16],['Shortlisted',12],['Interview',8,'Technical round and a short HR chat'],['Offer',3,'Offer letter shared by email, reply within 7 days']]},
+5:{s:'Rejected',d:15,h:[['Applied',15],['Under Review',11],['Rejected',7]]},
+16:{s:'Applied',d:1,h:[['Applied',1]]},
+2:{s:'Shortlisted',d:9,h:[['Applied',9],['Under Review',6],['Shortlisted',2,'Portfolio review round comes next']]},
+9:{s:'Under Review',d:8,h:[['Applied',8],['Under Review',5]]},
+20:{s:'Applied',d:4,h:[['Applied',4]]},
+13:{s:'Rejected',d:18,h:[['Applied',18],['Under Review',13],['Shortlisted',10],['Rejected',5]]}};
+let ST={},RV=[];
+function saveST(){try{localStorage.setItem(K('st'),JSON.stringify(ST))}catch(e){}}
+const saveRV=()=>{try{localStorage.setItem(K('rv'),JSON.stringify(RV))}catch(e){}};
+const DEMO_S='riya.kulkarni@example.com',DEMO_E='karan@paperplane.example';
+const DEMO_ACC={
+ [DEMO_S]:{role:'student',name:'Riya Kulkarni',email:DEMO_S,salt:'demo1',hash:"7025e0f3b9838d493f27227f1f95180740a213d84d4555692ee8a4986a1e069c",edu:'B.Tech, Information Technology',col:'Sahyadri Institute of Technology, Pune'},
+ [DEMO_E]:{role:'employer',name:'Karan Mehta',email:DEMO_E,company:'Paperplane',salt:'demo2',hash:"c7b36ad7051cd58e52f5f8a5d2fbb27965ff0389f71665c3f2db3e541e8aacee"}};
+let ACC=Object.assign({},DEMO_ACC);
+try{const r=localStorage.getItem('fr-accounts');if(r)ACC=Object.assign({},DEMO_ACC,JSON.parse(r))}catch(e){}
+const saveAcc=()=>{try{localStorage.setItem('fr-accounts',JSON.stringify(ACC))}catch(e){}};
+const acctOf=e=>ACC[(e||'').trim().toLowerCase()];
+const blankProfile=a=>({name:a.name,email:a.email,phone:'',city:'',edu:a.edu?[{deg:a.edu,col:a.col||'',yr:'',gpa:''}]:[],skills:[],exp:[],resume:null,links:{portfolio:'',github:'',linkedin:''}});
+const isStudent=()=>!!SESS&&SESS.role==='student';
+const isEmployer=()=>!!SESS&&SESS.role==='employer';
+function loadUserData(){
+  const g=k=>{try{const r=localStorage.getItem(K(k));return r?JSON.parse(r):null}catch(e){return null}};
+  const demo=UK===DEMO_S;
+  SAVED.clear();(g('saved')||[]).forEach(v=>SAVED.add(v));
+  APPLIED.clear();(g('applied')||[]).forEach(v=>APPLIED.add(v));
+  const a=acctOf(UK),pr=g('profile');
+  P=JSON.parse(JSON.stringify(demo?DEFP:a?blankProfile(a):DEFP));
+  if(pr)P=Object.assign(P,pr);
+  ST=g('st');
+  if(!ST){
+    ST=demo?JSON.parse(JSON.stringify(SEED)):{};
+    if(demo){Object.keys(ST).forEach(k=>APPLIED.add(+k));st(K('applied'),APPLIED)}
+    saveST();
+  }
+  APPLIED.forEach(id=>{if(!ST[id])ST[id]={s:'Applied',d:0,h:[['Applied',0]]}});
+  RV=g('rv')||(demo?[2,13,9,20]:[]);
+}
+function applyId(id){APPLIED.add(id);st(K('applied'),APPLIED);if(!ST[id]){ST[id]={s:'Applied',d:0,h:[['Applied',0]]};saveST()}}
+function trackView(id){if(!isStudent())return;RV=[id,...RV.filter(x=>x!==id)].slice(0,8);saveRV()}
+loadUserData();
+
+const TABS=[['','Overview','<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>'],
+['saved','Saved','<path d="M6 3h12v18l-6-4.5L6 21z"/>'],
+['applications','Applications','<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>'],
+['recommended','Recommended','<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'],
+['profile','My profile','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>']];
+const STS=['Applied','Under Review','Shortlisted','Interview','Offer','Rejected'];
+const COL={Applied:'#8d968b','Under Review':'#ffe14d',Shortlisted:'#b79bff',Interview:'#6cc4ff',Offer:'#39ff6a',Rejected:'#ff7a59'};
+let curTab='',pendingSec=null;
+const ini=()=>P.name.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'S';
+const nS=s=>Object.values(ST).filter(v=>v.s===s).length;
+const ITEMS=[['basic','Basic information','Complete your contact details',()=>P.name&&P.email&&P.phone&&P.city],
+['edu','Education','Add your education',()=>P.edu.length>0],
+['skills','Skills','Add at least three skills',()=>P.skills.length>=3],
+['exp','Experience','Add your experience or a project',()=>P.exp.length>0],
+['resume','Resume','Upload your resume',()=>!!P.resume],
+['links','Portfolio links','Add a portfolio or GitHub link',()=>Object.values(P.links).some(Boolean)]];
+function comp(){const d=ITEMS.map(i=>!!i[3]());const n=d.filter(Boolean).length;return{d,n,pct:Math.round(n/ITEMS.length*100)}}
+function reco(n){
+  const mine=new Set(P.skills.map(x=>x.toLowerCase()));
+  return D.filter(x=>x.type==='Internship'&&!APPLIED.has(x.id)).map(x=>{
+    const sk=x.sk.split(', '),m=sk.filter(t=>mine.has(t.toLowerCase()));
+    return{x,sk,m,pct:Math.round(m.length/sk.length*100)};
+  }).sort((a,b)=>b.pct-a.pct||b.m.length-a.m.length||a.x.ago-b.x.ago).slice(0,n);
+}
+const pay2=x=>{const [a,p]=pp(x);return`<b>${a}</b><small>${p}</small>`};
+const ddl=x=>`<small${x.dl<=3?' class="soon"':''}>${x.dl<=3?when(x.dl):'Apply by '+dt(x.dl)}</small>`;
+const dr=(x,mid,act,sub)=>`<div class="dr"><a class="dr-main" href="#role-${x.id}">${logo(x.co)}<span><b>${E(x.role)}</b><small>${E(x.co)}, ${E(x.loc)}</small>${sub||''}</span></a><div class="dr-mid">${mid}</div><div class="dr-act">${act}</div></div>`;
+const cr=(x,act)=>`<div class="dr compact"><a class="dr-main" href="#role-${x.id}">${logo(x.co)}<span><b>${E(x.role)}</b><small>${E(x.co)}</small></span></a><div class="dr-act">${act}</div></div>`;
+const bmBtn=(x,a)=>`<button class="bm" type="button" data-a="${a}" data-id="${x.id}" aria-pressed="${SAVED.has(x.id)}" aria-label="${SAVED.has(x.id)?'Remove from saved':'Save'}: ${E(x.role)}">${BM}</button>`;
+const applyBtn=x=>APPLIED.has(x.id)?`<span class="pill" data-s="${ST[x.id].s}">${ST[x.id].s}</span>`:`<button class="btn sm" type="button" data-a="apply" data-id="${x.id}">Apply</button>`;
+const pan=(t,l,b)=>`<section class="dpan"><div class="dpan-h"><h2>${t}</h2>${l||''}</div>${b}</section>`;
+const head=(t,p)=>`<header class="dwelcome"><h1 id="dshTitle" tabindex="-1">${t}</h1><p>${p}</p></header>`;
+
+const pComp=()=>{const c=comp();return pan('Profile completeness','<a href="#dashboard-profile">Edit profile</a>',
+`<div class="comp-n"><b>${c.pct}%</b><span>${c.n} of ${ITEMS.length} sections done</span></div>
+<div class="seg" role="img" aria-label="${c.pct}% complete">${c.d.map(v=>`<i class="${v?'on':''}"></i>`).join('')}</div>
+<ul class="chk">${ITEMS.map((it,i)=>c.d[i]?`<li class="ok"><i class="cb"></i>${it[1]}</li>`:`<li><a href="#dashboard-profile" data-sec="${it[0]}"><i class="cb"></i>${it[2]}<em>→</em></a></li>`).join('')}</ul>`)};
+const pStats=()=>{const tot=Object.keys(ST).length;
+  const cells=[['Applications',tot,'All'],['Shortlisted',nS('Shortlisted'),'Shortlisted'],['Interviews',nS('Interview'),'Interview'],['Offers',nS('Offer'),'Offer']];
+  return pan('Application statistics','<a href="#dashboard-applications" data-f="All">View all</a>',
+  `<div class="stats4">${cells.map(([l,n,f])=>`<a href="#dashboard-applications" data-f="${f}"><b>${n}</b><span>${l}</span></a>`).join('')}</div>`+
+  (tot?`<div class="pipe">${STS.map(t=>nS(t)?`<i style="flex:${nS(t)};background:${COL[t]}" title="${t}: ${nS(t)}"></i>`:'').join('')}</div><div class="legend">${STS.map(t=>`<span><i style="background:${COL[t]}"></i>${t} ${nS(t)}</span>`).join('')}</div>`:`<p class="empty2">No applications yet. <a href="#opportunities">Browse opportunities</a></p>`))};
+const pReco=(n,more)=>{const r=reco(n);return pan('Recommended internships',more?'<a href="#dashboard-recommended">See all</a>':'<a href="#dashboard-profile" data-sec="skills">Edit skills</a>',
+  r.length?r.map(({x,sk,m,pct})=>dr(x,`<b class="match">${pct}% match</b><small>${m.length} of ${sk.length} skills</small>${ddl(x)}`,`${bmBtn(x,'tsave')}<a class="btn sm" href="#role-${x.id}">View</a>`,
+    `<span class="tags">${sk.map(t=>`<span class="${m.includes(t)?'hit':''}">${E(t)}</span>`).join('')}</span>`)).join(''):`<p class="empty2">Nothing to recommend right now.</p>`)};
+const savedList=()=>[...SAVED].map(id=>D[id]).filter(Boolean).sort((a,b)=>a.dl-b.dl);
+const pSaved=(full)=>{const l=savedList();
+  const empty=`<p class="empty2">Nothing saved yet. Tap the bookmark on any role. <a href="#opportunities">Browse opportunities</a></p>`;
+  return pan('Saved opportunities',full?'':'<a href="#dashboard-saved">View all</a>',!l.length?empty:full?l.map(x=>dr(x,pay2(x)+ddl(x),`${applyBtn(x)}${bmBtn(x,'unsave')}`)).join(''):l.slice(0,3).map(x=>cr(x,bmBtn(x,'unsave'))).join(''))};
+const pRecent=()=>{const l=RV.map(id=>D[id]).filter(Boolean).slice(0,4);
+  return pan('Recently viewed',l.length?'<button type="button" data-a="clear-rv">Clear</button>':'',l.length?l.map(x=>cr(x,`<a class="more" href="#role-${x.id}">View →</a>`)).join(''):`<p class="empty2">Roles you open will show up here.</p>`)};
+const T={q:'',s:'All',t:'',sort:'new',view:'table'};
+const OPEN=new Set();
+const STEPS=['Applied','Under Review','Shortlisted','Interview','Offer'];
+const MSG={Applied:'Application submitted','Under Review':'The hiring team is reviewing your profile',Shortlisted:'You made the shortlist',Interview:'Interview stage',Offer:'Offer extended',Rejected:'Not selected for this role'};
+const NEXT={Applied:'Waiting for the team to start reviewing your application.','Under Review':'Review is in progress. No action needed yet.',Shortlisted:'Watch your inbox for an interview invite.',Interview:'Prepare for your interview and note the time below.',Offer:'Reply to the offer before the deadline in the email.',Rejected:'This application is closed. Keep going, there are more roles to try.'};
+const ago=d=>d===0?'today':d===1?'yesterday':d+' days ago';
+const badge=x=>`<span class="pill" data-s="${x}">${x}</span>`;
+const lastD=a=>Math.min(...a.h.map(e=>e[1]));
+function trkItems(){
+  const terms=T.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const cmp={new:(a,b)=>a.d-b.d,old:(a,b)=>b.d-a.d,upd:(a,b)=>lastD(a)-lastD(b),co:(a,b)=>a.x.co.localeCompare(b.x.co)||a.d-b.d};
+  return Object.entries(ST).map(([id,v])=>({id:+id,x:D[+id],...v})).filter(a=>a.x)
+    .filter(a=>(T.s==='All'||a.s===T.s)&&(!T.t||a.x.type===T.t)&&terms.every(t=>(a.x.role+' '+a.x.co+' '+a.s).toLowerCase().includes(t)))
+    .sort(cmp[T.sort]);
+}
+function trkTrack(a){
+  const idx=Math.max(...a.h.map(e=>STEPS.indexOf(e[0]))),rej=a.s==='Rejected';
+  return `<span class="trk-seg" role="img" aria-label="${a.s}">${STEPS.map((t,i)=>`<i${i<=idx?` style="background:${rej?(i===idx?COL.Rejected:'#4a524a'):COL[a.s]}"`:''}></i>`).join('')}</span>`;
+}
+function trkDetail(a){
+  const x=a.x,ev=a.h.slice().sort((p,q)=>q[1]-p[1]),idx=Math.max(...a.h.map(e=>STEPS.indexOf(e[0])));
+  const pend=a.s==='Rejected'||a.s==='Offer'?[]:STEPS.slice(Math.max(idx,STEPS.indexOf(a.s))+1);
+  const det=(ev[ev.length-1]||[])[2];
+  const tl=`<ol class="tl">${ev.map(([st,d,t],i)=>`<li class="done${i===ev.length-1?' now':''}" style="--c:${COL[st]}"><b>${st}</b><span>${dt(-d)}, ${ago(d)}</span><p>${E(t||MSG[st])}</p></li>`).join('')}${pend.map(st=>`<li class="todo"><b>${st}</b><span>Upcoming</span></li>`).join('')}</ol>`;
+  return `<div><p class="trk-next"><b>Next step</b>${E(det&&a.s==='Interview'?det+'. '+NEXT[a.s]:NEXT[a.s])}</p>${tl}</div>
+<div class="trk-side"><dl class="trk-f"><div><dt>Type</dt><dd>${x.type}${x.dur?', '+x.dur:''}</dd></div><div><dt>Location</dt><dd>${x.loc==='Remote'?'Remote, India':E(x.loc)}</dd></div><div><dt>Work mode</dt><dd>${x.mode}</dd></div><div><dt>${x.type==='Full-time'?'Salary':'Stipend'}</dt><dd>${pp(x)[0]}</dd></div></dl>
+<label class="fld"><span>Your notes</span><textarea data-note="${a.id}" maxlength="400" placeholder="Interview times, contacts or reminders">${E(a.n||'')}</textarea></label>
+<div class="trk-act"><a class="btn sm" href="#role-${a.id}">View opportunity</a><label class="trk-sel"><span>Update status (demo)</span><select data-a="setstatus" data-id="${a.id}">${STS.map(t=>`<option${t===a.s?' selected':''}>${t}</option>`).join('')}</select></label>${a.s==='Offer'||a.s==='Rejected'?'':`<button class="btn ghost sm" type="button" data-a="withdraw" data-id="${a.id}">Withdraw</button>`}</div></div>`;
+}
+function trkRow(a){
+  const x=a.x;
+  return `<details class="trk-r" data-id="${a.id}"${OPEN.has(a.id)?' open':''}><summary><div class="trk-role">${logo(x.co)}<span><b>${E(x.role)}</b><small>${E(x.co)}, ${x.loc==='Remote'?'Remote':E(x.loc)}</small></span></div><span class="trk-d">${dt(-a.d)}<small>${ago(a.d)}</small></span><span>${badge(a.s)}</span><span class="trk-p">${trkTrack(a)}<small>Updated ${ago(lastD(a))}</small></span><i class="chev">${CH}</i></summary><div class="trk-x">${trkDetail(a)}</div></details>`;
+}
+function trkFeed(l){
+  const ev=l.flatMap(a=>a.h.map(([st,d,t])=>({a,st,d,t}))).sort((p,q)=>p.d-q.d);
+  return `<ol class="feed2">${ev.map(e=>`<li style="--c:${COL[e.st]}"><span class="fd">${dt(-e.d)}<small>${ago(e.d)}</small></span><div><p><a href="#role-${e.a.id}"><b>${E(e.a.x.role)}</b></a>, ${E(e.a.x.co)}</p>${badge(e.st)}<small>${E(e.t||MSG[e.st])}</small></div></li>`).join('')}</ol>`;
+}
+function trkBody(){
+  const l=trkItems();
+  if(!Object.keys(ST).length)return `<p class="empty2">You haven’t applied to anything yet. <a href="#opportunities">Browse opportunities</a></p>`;
+  if(!l.length)return `<p class="empty2">No applications match your search or filters. <button type="button" class="lnk" data-a="tclear">Clear filters</button></p>`;
+  return T.view==='timeline'?trkFeed(l):`<div class="trk"><div class="trk-h"><span>Role</span><span>Applied</span><span>Status</span><span>Progress</span><span></span></div>${l.map(trkRow).join('')}</div>`;
+}
+const trkInfo=()=>{const t=Object.keys(ST).length;return `Showing ${trkItems().length} of ${t} ${t===1?'application':'applications'}`};
+function trkRender(){
+  $('#trkList').innerHTML=trkBody();$('#trkCount').textContent=trkInfo();
+  $$('#trkChips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===T.s));
+  $$('[data-a=tview]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===T.view));
+}
+const pApps=()=>{
+  const chips=['All',...STS].map(f=>`<button type="button" data-a="tf" data-f="${f}" aria-pressed="${f===T.s}">${f==='All'?'':`<i class="dot" style="background:${COL[f]}"></i>`}${f}<b>${f==='All'?Object.keys(ST).length:nS(f)}</b></button>`).join('');
+  return pan('Application tracker','',`<div class="trk-tools">
+<label class="trk-q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="trkQ" value="${E(T.q)}" placeholder="Search by role, company or status" aria-label="Search applications"></label>
+<select id="trkT" aria-label="Filter by type"><option value="">All types</option>${['Internship','Full-time','Part-time'].map(t=>`<option${T.t===t?' selected':''}>${t}</option>`).join('')}</select>
+<select id="trkSort" aria-label="Sort applications">${[['new','Latest applied'],['old','Oldest first'],['upd','Recently updated'],['co','Company A to Z']].map(([v,l])=>`<option value="${v}"${T.sort===v?' selected':''}>${l}</option>`).join('')}</select>
+<div class="seg2" role="group" aria-label="View"><button type="button" data-a="tview" data-v="table" aria-pressed="${T.view==='table'}">Table</button><button type="button" data-a="tview" data-v="timeline" aria-pressed="${T.view==='timeline'}">Timeline</button></div></div>
+<div class="gchips" id="trkChips">${chips}</div><p class="trk-count" id="trkCount">${trkInfo()}</p><div id="trkList">${trkBody()}</div>`)};
+
+function pProfile(){
+  const c=comp(),st=k=>`<span class="chip${c.d[ITEMS.findIndex(i=>i[0]===k)]?'':' todo'}">${c.d[ITEMS.findIndex(i=>i[0]===k)]?'Complete':'Incomplete'}</span>`;
+  const sec=(k,t,b)=>`<section class="psec" data-sec="${k}"><div class="psec-h"><h2>${t}</h2>${st(k)}</div>${b}</section>`;
+  const fld=(n,l,v,o)=>`<label class="fld${o&&o.w?' w':''}"><span>${l}</span><input name="${n}" value="${E(v||'')}" ${o&&o.t?`type="${o.t}"`:''} ${o&&o.r?'required':''} ${o&&o.p?`placeholder="${o.p}"`:''} maxlength="120"></label>`;
+  const freq={};D.forEach(x=>x.sk.split(', ').forEach(t=>freq[t]=(freq[t]||0)+1));
+  const sug=Object.entries(freq).filter(([t])=>!P.skills.some(k=>k.toLowerCase()===t.toLowerCase())).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,8).map(x=>x[0]);
+  const items=(k,arr,f)=>arr.map((e,i)=>`<div class="item"><div>${f(e)}</div><button class="btn ghost sm" type="button" data-a="rm" data-k="${k}" data-i="${i}">Remove</button></div>`).join('');
+  return `<div class="dpan">`+
+  sec('basic','Basic information',`<form data-form="basic" class="frm">${fld('name','Full name',P.name,{r:1})}${fld('email','Email',P.email,{t:'email',r:1})}${fld('phone','Phone',P.phone,{t:'tel',p:'+91 98765 43210'})}${fld('city','City',P.city)}<div class="frm-act"><button class="btn sm" type="submit">Save changes</button></div></form>`)+
+  sec('edu','Education',items('edu',P.edu,e=>`<b>${E(e.deg)}</b><small>${E(e.col)}</small><small>${E(e.yr)}${e.gpa?', '+E(e.gpa):''}</small>`)+
+    `<details class="add"><summary class="btn ghost sm">Add education</summary><form data-form="edu" class="frm">${fld('deg','Degree and course','',{r:1,p:'B.Tech, Computer Engineering'})}${fld('col','College','',{r:1})}${fld('yr','Years','',{p:'2024 – 2028'})}${fld('gpa','CGPA or percentage','')}<div class="frm-act"><button class="btn sm" type="submit">Add</button></div></form></details>`)+
+  sec('skills','Skills',`<div class="sklist">${P.skills.map((t,i)=>`<span>${E(t)}<button type="button" data-a="rm" data-k="skills" data-i="${i}" aria-label="Remove ${E(t)}">×</button></span>`).join('')||'<small>No skills yet</small>'}</div>
+    <form data-form="skills" class="skadd"><input name="skill" list="skillList" placeholder="Add a skill" maxlength="40" aria-label="Add a skill"><button class="btn sm" type="submit">Add</button></form>
+    <datalist id="skillList">${V.filter(v=>v[1]==='Skill').map(v=>`<option value="${E(v[0])}">`).join('')}</datalist>
+    ${sug.length?`<div class="sugg"><span>Popular with employers:</span>${sug.map(t=>`<button type="button" data-a="addskill" data-v="${E(t)}">+ ${E(t)}</button>`).join('')}</div>`:''}`)+
+  sec('exp','Experience and projects',items('exp',P.exp,e=>`<b>${E(e.role)}</b><small>${E(e.org)}${e.dur?', '+E(e.dur):''}</small>${e.desc?`<small>${E(e.desc)}</small>`:''}`)+
+    `<details class="add"><summary class="btn ghost sm">Add experience</summary><form data-form="exp" class="frm">${fld('role','Role or project','',{r:1})}${fld('org','Organisation','',{r:1})}${fld('dur','Duration','',{p:'Jun 2026 – Aug 2026'})}<label class="fld w"><span>What did you do?</span><textarea name="desc" maxlength="300"></textarea></label><div class="frm-act"><button class="btn sm" type="submit">Add</button></div></form></details>`)+
+  sec('resume','Resume',P.resume?`<div class="item"><div><b>${E(P.resume.name)}</b><small>${P.resume.size} KB, added ${E(P.resume.on)}</small></div><div class="dr-act"><label class="btn ghost sm">Replace<input type="file" hidden accept=".pdf,.doc,.docx" data-file></label><button class="btn ghost sm" type="button" data-a="rm-resume">Remove</button></div></div>`
+    :`<label class="drop"><input type="file" hidden accept=".pdf,.doc,.docx" data-file><b>Upload your resume</b><span>PDF or Word, up to 5 MB. This is a demo, so the file stays on your device.</span></label>`)+
+  sec('links','Portfolio and links',`<form data-form="links" class="frm">${fld('portfolio','Portfolio website',P.links.portfolio,{p:'yourname.dev'})}${fld('github','GitHub',P.links.github)}${fld('linkedin','LinkedIn',P.links.linkedin)}<div class="frm-act"><button class="btn sm" type="submit">Save links</button></div></form>`)+`</div>`;
+}
+
+function renderDash(tab){
+  curTab=tab;
+  if(!isStudent())return;
+  const c=comp(),hr=new Date().getHours(),hi=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening',fn=P.name.split(/\s+/)[0]||'there';
+  const act=nS('Applied')+nS('Under Review')+nS('Shortlisted')+nS('Interview'),soon=savedList().filter(x=>x.dl<=7).length;
+  const bad={'':null,saved:SAVED.size,applications:Object.keys(ST).length,recommended:null,profile:c.pct+'%'};
+  let main;
+  if(tab==='')main=head(`${hi}, ${E(fn)}.`,`You have ${act} active ${act===1?'application':'applications'}${soon?` and ${soon} saved ${soon===1?'role':'roles'} closing this week`:''}. Your profile is ${c.pct}% complete.`)+
+    `<div class="dgrid"><div class="s5">${pComp()}</div><div class="s7">${pStats()}</div><div class="s7">${pReco(3,true)}</div><div class="s5 stack">${pSaved(false)}${pRecent()}</div></div>`;
+  else if(tab==='saved')main=head('Saved opportunities','Roles you have bookmarked, soonest deadline first.')+pSaved(true);
+  else if(tab==='applications')main=head('Applications','Track every role you have applied to.')+pApps();
+  else if(tab==='recommended')main=head('Recommended internships','Matched to the skills in your profile. Add more skills to improve your matches.')+pReco(6,false);
+  else main=head('My profile','Keep your details up to date so employers see the full picture.')+pProfile();
+  $('#dshBody').innerHTML=`<div class="dshell"><aside class="side"><div class="suser"><span class="avatar big">${ini()}</span><div><b>${E(P.name)}</b><small>${E(P.edu[0]?P.edu[0].deg:'Student')}</small></div></div>
+<nav class="snav" aria-label="Dashboard">${TABS.map(([k,l,i])=>`<a href="#dashboard${k?'-'+k:''}"${tab===k?' aria-current="page"':''}><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">${i}</svg><span>${l}</span>${bad[k]!=null?`<em>${bad[k]}</em>`:''}</a>`).join('')}</nav>
+<a class="snav-x" href="#opportunities">Browse opportunities →</a><button class="snav-x" type="button" data-a="signout">Sign out</button></aside><div class="dmain">${main}</div></div>`;
+}
+function scrollSec(){const el=pendingSec&&$(`[data-sec=${pendingSec}]`);pendingSec=null;if(el&&el.className==='psec')el.scrollIntoView({block:'start'});else window.scrollTo(0,0)}
+function addSkill(v){
+  v=(v||'').trim();if(!v)return false;
+  if(P.skills.some(k=>k.toLowerCase()===v.toLowerCase())){toast('Already in your skills');return false}
+  const known=V.find(x=>x[1]==='Skill'&&x[0].toLowerCase()===v.toLowerCase());
+  P.skills.push(known?known[0]:v);return true;
+}
+const refresh=()=>{saveP();cnt();renderDash(curTab)};
+document.addEventListener('click',e=>{
+  const f=e.target.closest('a[data-f]');if(f)T.s=f.dataset.f;
+  const sc=e.target.closest('a[data-sec]');
+  if(sc){pendingSec=sc.dataset.sec;if(location.hash==='#dashboard-profile'){e.preventDefault();scrollSec()}}
+});
+$('#dshBody').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,id=+b.dataset.id,i=+b.dataset.i;
+  if(a==='unsave'||a==='tsave'){const on=!SAVED.has(id);on?SAVED.add(id):SAVED.delete(id);st(K('saved'),SAVED);toast(on?'Saved to your bookmarks':'Removed from your bookmarks');cnt();renderDash(curTab)}
+  else if(a==='apply'){applyId(id);toast('Marked as applied');cnt();renderDash(curTab)}
+  else if(a==='withdraw'){
+    if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Confirm withdraw';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Withdraw'}},3000);return}
+    delete ST[id];APPLIED.delete(id);saveST();st(K('applied'),APPLIED);toast('Application withdrawn');renderDash(curTab);
+  }
+  else if(a==='tf'){T.s=b.dataset.f;trkRender()}
+  else if(a==='tview'){T.view=b.dataset.v;trkRender()}
+  else if(a==='tclear'){T.q='';T.s='All';T.t='';renderDash(curTab)}
+  else if(a==='clear-rv'){RV=[];saveRV();renderDash(curTab)}
+  else if(a==='rm'){P[b.dataset.k].splice(i,1);toast('Removed');refresh()}
+  else if(a==='addskill'){if(addSkill(b.dataset.v)){toast('Skill added');refresh()}}
+  else if(a==='rm-resume'){P.resume=null;toast('Resume removed');refresh()}
+  else if(a==='signout'){logout()}
+});
+$('#dshBody').addEventListener('submit',e=>{
+  const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();
+  const d=Object.fromEntries(new FormData(f)),k=f.dataset.form,t=o=>Object.fromEntries(Object.entries(o).map(([a,v])=>[a,String(v).trim()]));
+  if(k==='basic')Object.assign(P,t(d));
+  else if(k==='edu')P.edu.push(t(d));
+  else if(k==='exp')P.exp.push(t(d));
+  else if(k==='links')P.links=t(d);
+  else if(k==='skills'){if(!addSkill(d.skill)){f.skill.value='';return}}
+  toast(k==='skills'?'Skill added':'Saved');refresh();
+  if(k==='skills'){const n=$('[name=skill]');if(n)n.focus()}
+});
+$('#dshBody').addEventListener('change',e=>{
+  const fi=e.target.closest('input[data-file]');if(!fi||!fi.files[0])return;
+  const f=fi.files[0];
+  if(!/\.(pdf|docx?)$/i.test(f.name)){toast('Please choose a PDF or Word file');return}
+  if(f.size>5*1024*1024){toast('That file is over 5 MB');return}
+  P.resume={name:f.name,size:Math.max(1,Math.round(f.size/1024)),on:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
+  toast('Resume added');refresh();
+});
+renderAuth();
+$('#dshBody').addEventListener('input',e=>{if(e.target.id==='trkQ'){T.q=e.target.value;trkRender()}});
+$('#dshBody').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='trkT'){T.t=t.value;trkRender()}
+  else if(t.id==='trkSort'){T.sort=t.value;trkRender()}
+  else if(t.dataset&&t.dataset.note){ST[+t.dataset.note].n=t.value.trim();saveST();toast('Note saved')}
+  else if(t.dataset&&t.dataset.a==='setstatus'){
+    const id=+t.dataset.id,a=ST[id];if(a.s===t.value)return;
+    a.s=t.value;a.h.push([t.value,0]);saveST();OPEN.add(id);toast('Status updated to '+t.value);cnt();renderDash(curTab);
+  }
+});
+$('#dshBody').addEventListener('toggle',e=>{
+  const d=e.target;if(!d.classList||!d.classList.contains('trk-r'))return;
+  const id=+d.dataset.id;d.open?OPEN.add(id):OPEN.delete(id);
+},true);
+
+// ---- Authentication (demo: accounts live in this browser) ----
+const AUTHV=['login','signup','signup-student','signup-employer','forgot-password','reset-password'];
+let FLASH='',resetEmail='';
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,FREE=/@(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|icloud|aol|proton|protonmail|rediffmail)\./i;
+const emailMsg=v=>!v.trim()?'Enter your email address.':!EMAIL_RE.test(v.trim())?'Enter a valid email address, like name@example.com.':'';
+const pwMsg=v=>!v?'Enter a password.':v.length<8?'Use at least 8 characters.':!/[A-Za-z]/.test(v)||!/\d/.test(v)?'Include at least one letter and one number.':'';
+const VR={
+  name:v=>!v.trim()?'Enter your full name.':v.trim().length<2?'Your name needs at least 2 characters.':/[^\p{L}\s.'’-]/u.test(v.trim())?'Use letters only in your name.':'',
+  email:emailMsg,
+  wemail:v=>emailMsg(v)||(FREE.test(v.trim())?'Use your work email. Personal addresses like Gmail aren’t accepted.':''),
+  password:pwMsg,
+  lpass:v=>v?'':'Enter your password.',
+  edu:v=>v.trim().length<2?'Enter your degree or course, for example B.Tech, Information Technology.':'',
+  col:v=>v.trim().length<2?'Enter your college name.':'',
+  company:v=>v.trim().length<2?'Enter your company name.':'',
+  confirm:(v,f)=>!v?'Confirm your new password.':v!==f.elements.password.value?'The passwords don’t match.':'',
+  terms:(v,f)=>f.elements.terms.checked?'':'Accept the terms to create your account.'
+};
+async function hashPw(pw,salt){
+  const t=salt+':'+pw;
+  try{if(typeof crypto!=='undefined'&&crypto.subtle){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}}catch(e){}
+  return 'b64:'+btoa(unescape(encodeURIComponent(t)));
+}
+async function tryLogin(email,pw){const a=acctOf(email);return a&&(await hashPw(pw,a.salt))===a.hash?a:null}
+async function register(role,v){
+  const email=v.email.trim().toLowerCase();if(ACC[email])return null;
+  const salt=Math.random().toString(36).slice(2,10);
+  ACC[email]=Object.assign({role,name:v.name.trim().replace(/\s+/g,' '),email,salt,hash:await hashPw(v.password,salt)},role==='student'?{edu:v.edu.trim(),col:v.col.trim()}:{company:v.company.trim()});
+  saveAcc();return ACC[email];
+}
+async function resetPw(email,pw){const a=acctOf(email);if(!a)return false;a.salt=Math.random().toString(36).slice(2,10);a.hash=await hashPw(pw,a.salt);saveAcc();return true}
+const nameIni=n=>(n||'').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'U';
+function startSession(a){
+  SESS={email:a.email,role:a.role,name:a.name};UK=a.email;
+  try{localStorage.setItem('fr-session',JSON.stringify(SESS))}catch(e){}
+  loadUserData();renderAuth();
+  location.hash=a.role==='employer'?'employer':'dashboard';
+}
+function logout(){
+  SESS=null;UK='';try{localStorage.removeItem('fr-session')}catch(e){}
+  loadUserData();renderAuth();toast('You’ve been logged out');
+  if(location.hash==='')route();else location.hash='';
+}
+function needStudent(){
+  if(isStudent())return true;
+  if(isEmployer()){toast('Employer accounts can’t apply to roles');return false}
+  FLASH='Log in as a student to apply to roles.';location.hash='login';return false;
+}
+function renderAuth(){
+  const dash=SESS&&SESS.role==='employer'?'employer':'dashboard';
+  $('#auth').innerHTML=SESS?`<a class="dlink" href="#${dash}">Dashboard</a><a class="avatar" href="#${SESS.role==='employer'?'employer':'dashboard-profile'}" aria-label="Your dashboard">${nameIni(SESS.name)}</a><button class="lo" type="button" data-a2="logout">Log out</button>`
+    :`<a href="#login">Log in</a><a class="btn" href="#signup">Sign up</a>`;
+}
+const LAD='<svg class="ladder" viewBox="0 0 240 360" aria-hidden="true"><line class="rail" x1="50" y1="0" x2="50" y2="360"/><line class="rail" x1="190" y1="0" x2="190" y2="360"/><line class="rung" style="--i:4" x1="50" y1="320" x2="190" y2="320"/><line class="rung" style="--i:3" x1="50" y1="250" x2="190" y2="250"/><line class="rung" style="--i:2" x1="50" y1="180" x2="190" y2="180"/><line class="rung on" style="--i:5" x1="50" y1="110" x2="190" y2="110"/><line class="rung" style="--i:1" x1="50" y1="40" x2="190" y2="40"/><rect class="you" x="112" y="96" width="16" height="10"/></svg>';
+const FIELD=(sp,id)=>sp.n==='terms'
+  ?`<div class="af"><label class="terms"><input type="checkbox" name="terms" id="${id}-terms" aria-describedby="${id}-terms-e"><span>I agree to the OpportunityHub terms of use and privacy policy.</span></label><p class="ae" id="${id}-terms-e" role="alert"></p></div>`
+  :`<div class="af"><label for="${id}-${sp.n}">${sp.l}</label><div class="afw"><input id="${id}-${sp.n}" name="${sp.n}" type="${sp.t||'text'}"${sp.ac?` autocomplete="${sp.ac}"`:''}${sp.ph?` placeholder="${sp.ph}"`:''}${sp.list?` list="${sp.list}"`:''} aria-describedby="${id}-${sp.n}-e"${sp.t==='password'?' data-pw':''}>${sp.t==='password'?'<button type="button" class="pwt" data-a2="pw" aria-label="Show password" aria-pressed="false">Show</button>':''}</div>${sp.hint?`<p class="hint">${sp.hint}</p>`:''}<p class="ae" id="${id}-${sp.n}-e" role="alert"></p></div>`;
+const formHTML=(id,specs,btn,extra)=>`<form class="aform" novalidate data-id="${id}"><div class="aerr" id="${id}-err" role="alert" hidden></div>${specs.map(sp=>FIELD(sp,id)).join('')}${extra||''}<button class="btn big" type="submit">${btn}</button></form>`;
+function setErr(el,msg,html){
+  const p=document.getElementById(el.id+'-e');
+  if(html)p.innerHTML=msg;else p.textContent=msg;
+  el.setAttribute('aria-invalid',msg?'true':'false');
+}
+function wireForm(f,specs,submit){
+  const id=f.dataset.id,err=document.getElementById(id+'-err');
+  const check=sp=>{const el=f.elements[sp.n],msg=VR[sp.v](el.type==='checkbox'?el.checked:el.value,f);setErr(el,msg);return !msg};
+  specs.forEach(sp=>{
+    const el=f.elements[sp.n];
+    el.addEventListener('blur',()=>{if(el.type!=='checkbox'&&!el.value&&el.getAttribute('aria-invalid')!=='true')return;check(sp)});
+    el.addEventListener(el.type==='checkbox'?'change':'input',()=>{if(el.getAttribute('aria-invalid')==='true')check(sp)});
+  });
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();err.hidden=true;
+    const bad=specs.filter(sp=>!check(sp));
+    if(bad.length){f.elements[bad[0].n].focus();return}
+    const btn=f.querySelector('button[type=submit]'),lab=btn.textContent;
+    btn.disabled=true;btn.textContent='Please wait…';
+    await new Promise(r=>setTimeout(r,350));
+    const vals=Object.fromEntries(specs.map(sp=>[sp.n,f.elements[sp.n].type==='checkbox'?f.elements[sp.n].checked:f.elements[sp.n].value]));
+    try{
+      await submit(vals,{f,fail:m=>{err.textContent=m;err.hidden=false},fieldErr:(n,m,h)=>{setErr(f.elements[n],m,h);f.elements[n].focus()}});
+    }catch(ex){
+      err.textContent='Something went wrong. Please try again.';err.hidden=false;
+    }finally{
+      btn.disabled=false;btn.textContent=lab;
+    }
+  });
+}
+const SP={
+  email:{n:'email',l:'Email',t:'email',ac:'email',v:'email',ph:'you@example.com'},
+  lpass:{n:'password',l:'Password',t:'password',ac:'current-password',v:'lpass'},
+  name:{n:'name',l:'Full name',ac:'name',v:'name'},
+  npass:{n:'password',l:'Password',t:'password',ac:'new-password',v:'password',hint:'At least 8 characters, with a letter and a number.'},
+  terms:{n:'terms',v:'terms'}
+};
+function authViews(){
+  const flash=FLASH?`<div class="aflash" role="status">${E(FLASH)}</div>`:'';
+  const alt=(t,l,h)=>`<p class="aalt">${t} <a href="#${h}">${l}</a></p>`;
+  const side=(h,p)=>({h,p});
+  const V={};
+  V.login={...side('Welcome back.','Your saved roles, applications and recommendations are waiting.'),specs:[SP.email,SP.lpass],
+    body:`<h1 id="authT" tabindex="-1">Log in</h1><p class="asub">Enter your details to continue.</p>${flash}${formHTML('login',[SP.email,SP.lpass],'Log in','<p class="arow"><a href="#forgot-password">Forgot password?</a></p>').replace('<button class="btn big"','<button class="btn big"')}${alt('New to OpportunityHub?','Create an account','signup')}<div class="ademo"><span>Try a demo account</span><button type="button" data-a2="demo" data-r="student">Student</button><button type="button" data-a2="demo" data-r="employer">Employer</button></div>`,
+    submit:async(v,x)=>{const a=await tryLogin(v.email,v.password);if(!a){x.fail('Incorrect email or password. Check your details and try again.');x.f.elements.password.value='';return}toast('Welcome back, '+a.name.split(' ')[0]);startSession(a)}};
+  V.signup={...side('Start with your first rung.','Create a free account to find internships and jobs, or to hire students and freshers.'),specs:[],
+    body:`<h1 id="authT" tabindex="-1">Create your account</h1><p class="asub">Choose how you’ll use OpportunityHub.</p><div class="roles"><a class="role" href="#signup-student"><b>I’m a student</b><span>Find internships and jobs, save roles and track your applications.</span><i>→</i></a><a class="role" href="#signup-employer"><b>I’m an employer</b><span>Post roles, review applicants and hire early-career talent.</span><i>→</i></a></div>${alt('Already have an account?','Log in','login')}`};
+  const stSpecs=[SP.name,SP.email,SP.npass,{n:'edu',l:'Education',v:'edu',list:'eduList',ph:'B.Tech, Information Technology'},{n:'col',l:'College',v:'col',ac:'organization',ph:'Your college name'},SP.terms];
+  V['signup-student']={...side('Your first role starts here.','Build your profile once, then apply to internships and jobs in a few clicks.'),specs:stSpecs,
+    body:`<a class="aback" href="#signup">← Change role</a><h1 id="authT" tabindex="-1">Student sign up</h1><p class="asub">Create your student account.</p>${formHTML('ss',stSpecs,'Create account')}<datalist id="eduList"><option value="B.Tech, Computer Engineering"><option value="B.Tech, Information Technology"><option value="B.E., Mechanical Engineering"><option value="BCA"><option value="BSc, Computer Science"><option value="B.Com"><option value="BBA"><option value="Diploma in Engineering"><option value="MCA"><option value="M.Tech"><option value="MBA"></datalist>${alt('Already have an account?','Log in','login')}`,
+    submit:async(v,x)=>{const a=await register('student',v);if(!a){x.fieldErr('email','An account with this email already exists. <a href="#login">Log in instead</a>.',true);return}toast('Welcome to OpportunityHub, '+a.name.split(' ')[0]);startSession(a)}};
+  const emSpecs=[SP.name,{n:'company',l:'Company name',v:'company',ac:'organization'},{n:'email',l:'Work email',t:'email',ac:'email',v:'wemail',ph:'you@company.com'},SP.npass,SP.terms];
+  V['signup-employer']={...side('Hire people at the start of their careers.','Post roles, review applicants and meet students who are ready to learn.'),specs:emSpecs,
+    body:`<a class="aback" href="#signup">← Change role</a><h1 id="authT" tabindex="-1">Employer sign up</h1><p class="asub">Create your employer account with your work email.</p>${formHTML('se',emSpecs,'Create account')}${alt('Already have an account?','Log in','login')}`,
+    submit:async(v,x)=>{const a=await register('employer',v);if(!a){x.fieldErr('email','An account with this email already exists. <a href="#login">Log in instead</a>.',true);return}toast('Welcome to OpportunityHub, '+a.name.split(' ')[0]);startSession(a)}};
+  V['forgot-password']={...side('Back in a minute.','We’ll help you reset your password and get you back in.'),specs:[SP.email],
+    body:`<a class="aback" href="#login">← Back to log in</a><h1 id="authT" tabindex="-1">Forgot your password?</h1><p class="asub">Enter your email and we’ll send you a link to reset it.</p>${formHTML('fp',[SP.email],'Send reset link')}`,
+    submit:async(v,x)=>{
+      resetEmail=v.email.trim().toLowerCase();
+      $('.auth-card').innerHTML=`<h1 id="authT" tabindex="-1">Check your email</h1><p class="asub">If an account exists for <b>${E(resetEmail)}</b>, we’ve sent a link to reset your password. It can take a few minutes to arrive.</p><div class="ademo-note">This is a demo, so no email is sent. Use the button below to open the reset page.</div><button class="btn big" type="button" data-a2="openreset">Open reset link (demo)</button><p class="aalt"><a href="#login">Back to log in</a></p>`;
+      $('#authT').focus();
+    }};
+  const rsSpecs=[{n:'password',l:'New password',t:'password',ac:'new-password',v:'password',hint:'At least 8 characters, with a letter and a number.'},{n:'confirm',l:'Confirm new password',t:'password',ac:'new-password',v:'confirm'}];
+  V['reset-password']={...side('Choose a new password.','Pick something you haven’t used before.'),specs:rsSpecs,
+    body:`<h1 id="authT" tabindex="-1">Reset your password</h1><p class="asub">Choose a new password for <b>${E(resetEmail)}</b>.</p>${formHTML('rp',rsSpecs,'Update password')}`,
+    submit:async(v,x)=>{
+      if(!await resetPw(resetEmail,v.password)){x.fail('This reset link is invalid or has expired. Request a new one.');return}
+      resetEmail='';FLASH='Password updated. Log in with your new password.';location.hash='login';
+    }};
+  return V;
+}
+function renderAuthView(n){
+  const V=authViews()[n];FLASH='';
+  $('#authBody').innerHTML=`<div class="authgrid"><aside class="auth-side"><h2>${V.h}</h2><p>${V.p}</p>${LAD}</aside><div class="auth-card">${V.body}</div></div>`;
+  const f=$('#authBody form');if(f)wireForm(f,V.specs,V.submit);
+  const t=$('#authT');if(t)t.focus({preventScroll:true});
+}
+$('#authBody').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a2]');if(!b)return;
+  const a=b.dataset.a2;
+  if(a==='pw'){
+    const i=b.previousElementSibling,show=i.type==='password';
+    i.type=show?'text':'password';b.textContent=show?'Hide':'Show';
+    b.setAttribute('aria-label',show?'Hide password':'Show password');b.setAttribute('aria-pressed',show);
+  }else if(a==='demo'){
+    const f=$('#authBody form'),st=b.dataset.r==='student';
+    f.elements.email.value=st?DEMO_S:DEMO_E;f.elements.password.value=st?'Student@123':'Employer@123';
+    f.requestSubmit();
+  }else if(a==='openreset')location.hash='reset-password';
+});
+document.addEventListener('click',e=>{if(e.target.closest('[data-a2=logout]'))logout()});
+
+// ---- Employer dashboard (sample data, stored in this browser) ----
+const DEMO_APL=[
+ {n:'Aditi Joshi',c:'Sahyadri Institute of Technology',r:'Backend Intern',s:'Under Review',d:1},
+ {n:'Rohan Pawar',c:'Deccan College of Engineering',r:'Backend Intern',s:'Shortlisted',d:3},
+ {n:'Sneha Iyer',c:'Western Ghats University',r:'Full Stack Developer',s:'Applied',d:0},
+ {n:'Omkar Deshpande',c:'Riverside Engineering College',r:'DevOps Intern',s:'Interview',d:5},
+ {n:'Meera Nair',c:'Lakeview Institute of Technology',r:'Full Stack Developer',s:'Rejected',d:7}];
+let POSTS=[],APL=[];
+function loadEmp(){
+  const r=k=>{try{const x=localStorage.getItem(K(k));return x?JSON.parse(x):null}catch(e){return null}},demo=UK===DEMO_E;
+  POSTS=r('posts')||(demo?D.filter(x=>x.co==='Paperplane').map(x=>({t:x.role,type:x.type,loc:x.loc,mode:x.mode,pay:x.pay})):[]);
+  APL=r('apl')||(demo?JSON.parse(JSON.stringify(DEMO_APL)):[]);
+}
+const saveEmp=()=>{try{localStorage.setItem(K('posts'),JSON.stringify(POSTS));localStorage.setItem(K('apl'),JSON.stringify(APL))}catch(e){}};
+function renderEmployer(){
+  loadEmp();
+  const a=acctOf(UK)||{name:'there',company:''},hr=new Date().getHours(),hi=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+  const co=CO.find(c=>c.n.toLowerCase()===(a.company||'').toLowerCase()),cnt2=s=>APL.filter(x=>x.s===s).length;
+  const stats=[['Open roles',POSTS.length],['Applicants',APL.length],['Shortlisted',cnt2('Shortlisted')],['Interviews',cnt2('Interview')]];
+  const opt=(arr,v)=>arr.map(t=>`<option${t===v?' selected':''}>${t}</option>`).join('');
+  const posts=POSTS.length?POSTS.map((x,i)=>`<div class="dr"><div class="dr-main"><span><b>${E(x.t)}</b><small>${E(x.type)}, ${E(x.loc)}, ${E(x.mode)}</small></span></div><div class="dr-mid"><b>${E(x.pay||'Not specified')}</b><small>${APL.filter(p=>p.r===x.t).length} applicants</small></div><div class="dr-act"><button class="btn ghost sm" type="button" data-e="del" data-i="${i}">Delete</button></div></div>`).join(''):`<p class="empty2">No roles posted yet. Add your first role below.</p>`;
+  const apl=APL.length?APL.map((x,i)=>`<div class="dr compact"><div class="dr-main"><span class="avatar">${nameIni(x.n)}</span><span><b>${E(x.n)}</b><small>${E(x.r)}, ${E(x.c)}</small></span></div><div class="dr-act"><select class="mini-sel" data-e="apl" data-i="${i}" aria-label="Status for ${E(x.n)}">${opt(STS,x.s)}</select></div></div>`).join(''):`<p class="empty2">Applicants will appear here once students apply to your roles.</p>`;
+  $('#empBody').innerHTML=`<header class="dwelcome emp-h"><div><h1 id="empT" tabindex="-1">${hi}, ${E(a.name.split(' ')[0])}.</h1><p>${E(a.company||'Your company')} hiring dashboard.${co?` <a class="more" href="#company-${co.slug}">View public company profile →</a>`:''}</p></div><button class="btn ghost sm" type="button" data-a2="logout">Log out</button></header>
+<div class="dpan"><div class="stats4 solo">${stats.map(([l,n])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div></div>
+<div class="dgrid emp-g"><div class="s7">${pan('Job postings','',posts+`<details class="add"><summary class="btn sm">Post a role</summary><form class="frm" data-e="post" novalidate>
+<label class="fld w"><span>Role title</span><input name="t" maxlength="80" required></label>
+<label class="fld"><span>Type</span><select name="type">${opt(['Internship','Full-time','Part-time'])}</select></label>
+<label class="fld"><span>Work mode</span><select name="mode">${opt(['On-site','Hybrid','Remote'])}</select></label>
+<label class="fld"><span>Location</span><input name="loc" maxlength="60" placeholder="Pune"></label>
+<label class="fld"><span>Stipend or salary</span><input name="pay" maxlength="40" placeholder="₹20,000 / mo"></label>
+<p class="ae" id="postErr" role="alert"></p><div class="frm-act"><button class="btn sm" type="submit">Publish role</button></div></form></details>`)}</div>
+<div class="s5">${pan('Recent applicants','',apl)}</div></div>`;
+}
+$('#empBody').addEventListener('click',e=>{
+  const b=e.target.closest('[data-e=del]');if(!b)return;
+  if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Confirm delete';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Delete'}},3000);return}
+  POSTS.splice(+b.dataset.i,1);saveEmp();toast('Role deleted');renderEmployer();
+});
+$('#empBody').addEventListener('change',e=>{
+  const t=e.target;if(!t.dataset||t.dataset.e!=='apl')return;
+  APL[+t.dataset.i].s=t.value;saveEmp();toast('Applicant moved to '+t.value);renderEmployer();
+});
+$('#empBody').addEventListener('submit',e=>{
+  const f=e.target.closest('form[data-e=post]');if(!f)return;e.preventDefault();
+  const d=Object.fromEntries(new FormData(f)),err=$('#postErr');
+  if(d.t.trim().length<2){err.textContent='Enter a role title.';f.elements.t.focus();return}
+  if(!d.loc.trim()&&d.mode!=='Remote'){err.textContent='Enter a location, or choose Remote.';f.elements.loc.focus();return}
+  POSTS.unshift({t:d.t.trim(),type:d.type,loc:d.loc.trim()||'Remote',mode:d.mode,pay:d.pay.trim()});
+  saveEmp();toast('Role published');renderEmployer();
+});
+renderAuth();
+
+/* ===== Employer-published listings (shared store, merged into D) ===== */
+const JK='fr-jobs',JSQ='fr-jobseq',BASE=22,CATS=['Software','Data','Design','Marketing','Finance'];
+const GRP={Software:'Software',Data:'Data & AI',Design:'Design',Marketing:'Marketing',Finance:'Finance'};
+let JOBS=[];
+const rdJ=()=>{try{const r=JSON.parse(localStorage.getItem(JK)||'[]');return Array.isArray(r)?r.filter(j=>j&&j.seq&&j.t):[]}catch(e){return[]}};
+const wrJ=()=>{try{localStorage.setItem(JK,JSON.stringify(JOBS))}catch(e){toast('Could not save. Browser storage is full or blocked.')}};
+function ensureCo(n,cat){
+  if(!G[n]){const c=['#39ff6a','#6cc4ff','#b79bff','#ffe14d','#ff7a59'];G[n]=[c[[...n].reduce((a,ch)=>a+ch.charCodeAt(0),0)%5],'<path d="M12 3 21 20H3z"/>']}
+  if(!CO.some(c=>c.n===n))CO.push({n,slug:slug(n),g:GRP[cat]||'Software',ind:cat+' employer',hq:'India',f:new Date().getFullYear(),sz:'Growing team',d:n+' is hiring on OpportunityHub.',ab:[n+' is hiring on OpportunityHub. Browse its open roles to see the skills it looks for.',n+' is a live employer account created on this demo platform.']});
+}
+function syncPub(){
+  D.length=BASE;
+  JOBS.filter(j=>j.status==='published').forEach(j=>{
+    const id=BASE+j.seq;ensureCo(j.co,j.cat);
+    const x={id,role:j.t,co:j.co,loc:j.loc,type:j.type,pay:j.pay,dur:'',sk:j.sk.join(', '),cat:j.cat,mode:j.mode,dl:Math.max(0,Math.ceil((new Date(j.deadline+'T23:59:59')-Date.now())/864e5)),ago:Math.max(0,Math.floor((Date.now()-j.ts)/864e5)),jid:j.seq,owner:j.owner,cu:{desc:j.desc,resp:j.resp,elig:j.elig,ben:j.ben}};
+    x.hay=(x.role+' '+x.co+' '+x.sk+' '+x.cat+' '+x.mode).toLowerCase();
+    x.m=x.pay.includes(' / mo')?parseInt(x.pay.replace(/\D/g,'')):Math.round(parseFloat(x.pay.replace('₹',''))*1e5/12);
+    D[id]=x;
+  });
+}
+JOBS=rdJ();syncPub();
+
+const FT=[[7,'w7'],[12,'w5'],[9,'w5'],[20,'w7']];
+$('#featured').innerHTML=FT.map(([id,w])=>{
+  const x=D[id],[amt,per]=x.pay.includes(' / mo')?[x.pay.replace(' / mo',''),'per month']:[x.pay,'per annum'];
+  const dl=new Date(Date.now()+x.dl*864e5).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+  return`<article class="ft ${w}" style="--c:${G[x.co][0]}">
+<div class="ft-top">${logo(x.co)}<div class="ft-co"><b><a href="#company-${slug(x.co)}">${E(x.co)}</a></b><span>${x.type}${x.dur?', '+x.dur:''}</span></div><span class="flag">★ Featured</span></div>
+<h3>${E(x.role)}</h3>
+${w==='w7'?`<div class="tags">${x.sk.split(', ').map(t=>`<span>${E(t)}</span>`).join('')}</div>`:''}
+<dl class="ft-facts"><div><dt>Location</dt><dd>${x.loc==='Remote'?'Remote, India':E(x.loc)}</dd></div><div><dt>Work mode</dt><dd><span class="mode" data-m="${x.mode}">${x.mode}</span></dd></div><div><dt>Apply by</dt><dd>${dl}</dd></div></dl>
+<div class="ft-bottom"><div class="ft-pay"><b>${amt}</b><span>${per}</span></div><a class="btn" href="#role-${id}">View Opportunity</a></div>
+</article>`}).join('');
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-view],a[data-co]');if(!a)return;closeMobileMenu();
+  e.preventDefault();
+  const x=a.dataset.view!==undefined?D[+a.dataset.view]:null;
+  S=Object.assign(DEF(),{q:x?x.co+' '+x.role:a.dataset.co,sort:'rel'});go();
+});
+addEventListener('hashchange',route);
+route();
+
+/* ===== Career resources ===== */
+const ART=[
+['Resume writing','How to write a one-page resume as a fresher','5 min','A clear structure that recruiters can scan in under ten seconds.',[['Lead with what matters','Put education, projects and skills above everything else. With little work history, projects are your proof. Name the tools you used and what the result was.'],['Write bullets that show impact','Start each bullet with a verb and end it with an outcome. "Built a budget tracker used by 40 classmates" beats "Worked on a web project".'],['Keep it to one page','Use one readable font, consistent dates and plain headings. Save as PDF and name the file with your name and the role.']]],
+['Resume writing','Turning college projects into resume experience','4 min','Pick the right projects and describe them the way employers read them.',[['Choose two or three','Select projects that match the roles you want. Depth beats a long list.'],['Use the problem, action, result pattern','Say what problem you solved, what you built and what changed. Add a link to the code or a live demo.'],['Show teamwork','Mention your role in group work and how you coordinated with others. Employers want evidence you can collaborate.']]],
+['Interview preparation','Ten interview questions every fresher should rehearse','6 min','From "tell me about yourself" to "why this company", with how to answer.',[['Tell me about yourself','Give a 60-second summary: who you are, what you have built, and why this role. Avoid reciting your resume.'],['Why do you want this role?','Connect one thing the company does to one thing you have done. Specific answers stand out.'],['Describe a challenge you overcame','Use the STAR method: situation, task, action, result. Choose an example you can explain in two minutes.'],['Do you have questions for us?','Always ask. Try "What does success look like in the first three months?"']]],
+['Interview preparation','Technical interview checklist','5 min','What to revise and how to think out loud when you get stuck.',[['Revise the basics','Data structures, SQL queries, and one language you can write comfortably. Depth in fundamentals beats breadth.'],['Think out loud','Explain your approach before coding. Interviewers score reasoning as much as the final answer.'],['Test your solution','Walk through an example and an edge case before saying you are done.']]],
+['Technical skills','Which skills to learn first for a software internship','5 min','A practical order for building skills that internships ask for.',[['Start with one language','Pick Python, JavaScript or Java and write small programs daily until you stop looking up syntax.'],['Learn Git and the command line','Almost every team uses version control. Push your projects to GitHub.'],['Add one layer','Learn SQL for data, or HTML, CSS and a framework for the web. Then build something people can use.']]],
+['Technical skills','Excel and SQL for analyst roles','4 min','The two tools almost every data and finance internship expects.',[['Excel essentials','Lookups, pivot tables, conditional formatting and basic charts cover most entry-level tasks.'],['SQL essentials','Practice SELECT, WHERE, JOIN and GROUP BY on a free sample database until they feel natural.'],['Show your work','Publish one analysis with a short write-up of your question, method and finding.']]],
+['Career guidance','Internship or full-time offer: how to decide','4 min','Questions to ask before choosing between two good options.',[['Look at learning, not just pay','Ask who you will work with, what you will ship and how feedback works.'],['Check the path forward','Find out how many interns convert to full-time roles and what that process looks like.'],['Consider the whole package','Compare location, work mode, mentorship and growth along with the stipend or salary.']]],
+['Job search tips','A weekly routine for applying without burning out','4 min','Consistent small steps beat occasional marathons.',[['Set a weekly target','Aim for five tailored applications rather than fifty identical ones.'],['Track everything','Use the Applications tab on your dashboard to see where each one stands and follow up after a week.'],['Use your network','Message alumni and seniors with a specific question. A short, polite note gets more replies than a request for a job.']]]
+];
+const RSC=['All','Resume writing','Interview preparation','Technical skills','Career guidance','Job search tips'];
+let RS={q:'',c:'All'};
+function renderResources(h){
+  const el=$('#resBody'),m=/^#resource-(\d+)$/.exec(h);
+  if(m&&ART[+m[1]]){const a=ART[+m[1]];
+    el.innerHTML=`<article class="art"><a class="back" href="#resources">← All resources</a><h1 tabindex="-1" id="resT">${E(a[1])}</h1><p class="meta">${E(a[0])} · ${a[2]} read</p><p>${E(a[3])}</p>${a[4].map(x=>`<h2>${E(x[0])}</h2><p>${E(x[1])}</p>`).join('')}</article>`;return}
+  const l=ART.map((a,i)=>[a,i]).filter(([a])=>(RS.c==='All'||a[0]===RS.c)&&(a[1]+' '+a[3]+' '+a[0]).toLowerCase().includes(RS.q.toLowerCase()));
+  el.innerHTML=`<h1 id="resT" tabindex="-1">Career resources</h1><p class="lede">Practical guides for your resume, interviews, skills and job search.</p><label class="rsq"><input id="rsQ" type="search" placeholder="Search resources" aria-label="Search resources" value="${E(RS.q)}"></label><div class="gchips" id="rsC">${RSC.map(c=>`<button type="button" aria-pressed="${RS.c===c}">${c}</button>`).join('')}</div><div class="rs-grid" id="rsG">${resCards(l)}</div>`;
+}
+const resCards=l=>l.length?l.map(([a,i])=>`<a class="rcard" href="#resource-${i}"><span>${a[0]}</span><h3>${E(a[1])}</h3><p>${E(a[3])}</p><small>${a[2]} read</small></a>`).join(''):`<div class="empty"><h3>No resources found</h3><p>Try a different search or category.</p></div>`;
+$('#resBody').addEventListener('input',e=>{if(e.target.id!=='rsQ')return;RS.q=e.target.value;$('#rsG').innerHTML=resCards(ART.map((a,i)=>[a,i]).filter(([a])=>(RS.c==='All'||a[0]===RS.c)&&(a[1]+' '+a[3]+' '+a[0]).toLowerCase().includes(RS.q.toLowerCase())))});
+$('#resBody').addEventListener('click',e=>{const b=e.target.closest('#rsC button');if(!b)return;RS.c=b.textContent;renderResources('#resources');$('#rsC button[aria-pressed=true]').focus()});
+/* ===== Notifications (per user, localStorage) ===== */
+const NK=u=>'fr-notes:'+u;
+const rdN=u=>{try{const r=JSON.parse(localStorage.getItem(NK(u))||'null');return Array.isArray(r)?r:null}catch(e){return null}};
+const wrN=(u,a)=>{try{localStorage.setItem(NK(u),JSON.stringify(a.slice(0,50)))}catch(e){}};
+const addNote=(u,m,link,id)=>{if(!u)return;const a=rdN(u);if(!a)return;if(id&&a.some(n=>n.id===id))return;a.unshift({id:id||'n'+Date.now(),m,link:link||'',ts:Date.now(),r:false});wrN(u,a)};
+function seedNotes(){
+  if(!SESS||rdN(UK))return;const h=36e5,t=Date.now();
+  wrN(UK,UK===DEMO_S?[{id:'s1',m:'Your Backend Intern application moved to Interview.',link:'#dashboard-applications',ts:t-2*h,r:false},{id:'s2',m:'New opportunity: DevOps Intern at Paperplane.',link:'#role-16',ts:t-20*h,r:false},{id:'s3',m:'Welcome to OpportunityHub. Complete your profile to get better matches.',link:'#dashboard-profile',ts:t-72*h,r:true}]
+   :UK===DEMO_E?[{id:'e1',m:'Sneha Iyer applied for Full Stack Developer.',link:'#employer',ts:t-3*h,r:false},{id:'e2',m:'Aditi Joshi viewed your Backend Intern listing again.',link:'#employer',ts:t-26*h,r:true}]
+   :[{id:'w',m:'Welcome to OpportunityHub, '+SESS.name.split(' ')[0]+'.',link:SESS.role==='employer'?'#employer':'#dashboard',ts:t,r:false}]);
+  if(isStudent())SAVED.forEach(id=>{const x=D[id];if(x&&x.dl<=3)addNote(UK,x.role+' at '+x.co+' closes '+when(x.dl)+'.','#role-'+id,'dl'+id)});
+}
+const agoT=ts=>{const m=Math.round((Date.now()-ts)/6e4);return m<1?'Just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+function notePanel(){const a=rdN(UK)||[];return`<header><h2>Notifications</h2><button type="button" data-n="all"${a.some(n=>!n.r)?'':' disabled'}>Mark all as read</button></header>${a.length?a.map((n,i)=>`<button class="nitem${n.r?'':' un'}" type="button" data-n="${i}">${E(n.m)}<small>${agoT(n.ts)}</small></button>`).join(''):'<p class="nempty">You are all caught up. New activity will show up here.</p>'}`}
+const BELL='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>';
+function bellHTML(){const u=(rdN(UK)||[]).filter(n=>!n.r).length;return`<div class="nwrap"><button class="bell" id="bellBtn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Notifications, ${u} unread">${BELL}${u?`<b>${u}</b>`:''}</button><div class="npanel" id="npanel" hidden></div></div>`}
+const _ra=renderAuth;
+renderAuth=function(){seedNotes();_ra();if(SESS){const lo=$('#auth .lo');if(lo)lo.insertAdjacentHTML('beforebegin',bellHTML())}};
+document.addEventListener('click',e=>{
+  const bb=e.target.closest('#bellBtn'),p=$('#npanel');
+  if(bb){const o=p.hidden;p.innerHTML=notePanel();p.hidden=!o;bb.setAttribute('aria-expanded',o);return}
+  const n=e.target.closest('#npanel [data-n]');
+  if(n){const a=rdN(UK)||[];if(n.dataset.n==='all')a.forEach(x=>x.r=true);else if(a[+n.dataset.n]){a[+n.dataset.n].r=true;var lk=a[+n.dataset.n].link}wrN(UK,a);renderAuth();if(lk)location.hash=lk.slice(1);else{$('#npanel').hidden=false;$('#npanel').innerHTML=notePanel();$('#bellBtn').setAttribute('aria-expanded','true')}toast(n.dataset.n==='all'?'All notifications marked as read':'');return}
+  if(p&&!p.hidden&&!e.target.closest('#npanel')){p.hidden=true;$('#bellBtn').setAttribute('aria-expanded','false')}
+});
+document.addEventListener('keydown',e=>{const p=$('#npanel');if(e.key==='Escape'&&p&&!p.hidden){p.hidden=true;$('#bellBtn').focus()}});
+/* real events -> notifications */
+const _ai=applyId;
+applyId=function(id){const was=APPLIED.has(id);_ai(id);if(was)return;const x=D[id];addNote(UK,'Application submitted for '+x.role+' at '+x.co+'.','#dashboard-applications');
+  if(x.owner&&x.owner!==UK){try{const k='fr-apl:'+x.owner,a=JSON.parse(localStorage.getItem(k)||'null')||(x.owner===DEMO_E?JSON.parse(JSON.stringify(DEMO_APL)):[]);a.unshift({n:P.name,c:(P.edu[0]||{}).col||'',r:x.role,s:'Applied',d:0,jid:x.jid,email:UK,sk:(P.skills||[]).slice(0,8),resume:!!P.resume});localStorage.setItem(k,JSON.stringify(a))}catch(e){}addNote(x.owner,P.name+' applied for '+x.role+'.','#employer')}
+  if(x.co==='Paperplane'&&!x.owner)addNote(DEMO_E,(SESS?SESS.name:'A student')+' applied for '+x.role+'.','#employer');renderAuth()};
+/* route hook */
+const _rt=route;
+route=function(){const h=location.hash,r=h==='#resources'||/^#resource-\d+$/.test(h);
+  if(!r){$('#res').hidden=true;$$('.links a').forEach(a=>{if(a.dataset.nav==='rs')a.removeAttribute('aria-current')});return _rt()}
+  ['#home','#opps','#company','#detail','#dash','#authv','#emp'].forEach(i=>$(i).hidden=true);$('#res').hidden=false;
+  $$('.links a').forEach(a=>a.dataset.nav==='rs'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  renderResources(h);window.scrollTo(0,0);const t=$('#resT');if(t)t.focus({preventScroll:true})};
+removeEventListener('hashchange',_rt);addEventListener('hashchange',route);
+
+/* ===== Employer opportunity management UI ===== */
+let EDIT=null;
+const lines=v=>String(v||'').split('\n').map(t=>t.trim()).filter(Boolean);
+function jobForm(j){
+  j=j||{};const a=acctOf(UK)||{},o=(arr,v)=>arr.map(t=>`<option${t===v?' selected':''}>${t}</option>`).join('');
+  const m=/^₹([\d,.]+)/.exec(j.pay||''),unit=(j.pay||'').includes('/ mo')?'/ month':'LPA';
+  return`<form class="frm" data-j="form" novalidate><input type="hidden" name="seq" value="${j.seq||''}">
+<label class="fld w"><span>Role title</span><input name="t" maxlength="80" value="${E(j.t||'')}"></label>
+<label class="fld"><span>Company</span><input name="co" value="${E(j.co||a.company||'')}" readonly></label>
+<label class="fld"><span>Industry</span><select name="cat">${o(CATS,j.cat)}</select></label>
+<label class="fld"><span>Type</span><select name="type">${o(['Internship','Full-time','Part-time'],j.type)}</select></label>
+<label class="fld"><span>Work mode</span><select name="mode">${o(['On-site','Hybrid','Remote'],j.mode)}</select></label>
+<label class="fld"><span>Location (ignored if Remote)</span><select name="loc">${o(CITIES,j.loc)}</select></label>
+<label class="fld"><span>Application deadline</span><input type="date" name="deadline" value="${E(j.deadline||'')}"></label>
+<label class="fld"><span>Stipend or salary</span><input name="amt" inputmode="decimal" value="${E(m?m[1]:'')}" placeholder="20000 or 6.5"></label>
+<label class="fld"><span>Pay unit</span><select name="unit">${o(['/ month','LPA'],unit)}</select></label>
+<label class="fld w"><span>Required skills, comma separated</span><input name="sk" value="${E((j.sk||[]).join(', '))}" placeholder="React, CSS, Git"></label>
+<label class="fld w"><span>Description</span><textarea name="desc">${E(j.desc||'')}</textarea></label>
+<label class="fld w"><span>Responsibilities, one per line</span><textarea name="resp">${E((j.resp||[]).join('\n'))}</textarea></label>
+<label class="fld w"><span>Eligibility, one per line</span><textarea name="elig">${E((j.elig||[]).join('\n'))}</textarea></label>
+<label class="fld w"><span>Benefits, one per line (optional)</span><textarea name="ben">${E((j.ben||[]).join('\n'))}</textarea></label>
+<p class="ae" id="postErr" role="alert"></p>
+<div class="frm-act"><button class="btn sm" type="submit" data-do="publish">${j.status==='published'?'Update listing':'Publish'}</button>${j.status==='published'?'':'<button class="btn ghost sm" type="submit" data-do="draft">Save draft</button>'}<button class="btn ghost sm" type="button" data-j="preview">Preview</button>${j.seq?'<button class="btn ghost sm" type="button" data-j="cancel">Cancel</button>':''}</div></form>`;
+}
+function readJob(f){
+  const d=Object.fromEntries(new FormData(f)),n=parseFloat(String(d.amt).replace(/,/g,'')),lpa=d.unit==='LPA';
+  const ok=n>0&&(lpa?n<=100:n<=200000);
+  return{t:d.t.trim(),co:d.co,cat:d.cat,type:d.type,mode:d.mode,loc:d.mode==='Remote'?'Remote':d.loc,deadline:d.deadline,sk:d.sk.split(',').map(t=>t.trim()).filter(Boolean),desc:d.desc.trim(),resp:lines(d.resp),elig:lines(d.elig),ben:lines(d.ben),pay:ok?(lpa?'₹'+n+' LPA':'₹'+n.toLocaleString('en-IN')+' / mo'):''};
+}
+function validate(j,pub){
+  if(j.t.length<3)return['t','Enter a role title of at least 3 characters.'];
+  if(!pub)return null;
+  if(!j.pay)return['amt','Enter a stipend or salary: up to 2,00,000 per month, or up to 100 LPA.'];
+  if(!j.deadline||new Date(j.deadline+'T23:59:59')<Date.now())return['deadline','Choose an application deadline that is today or later.'];
+  if(!j.sk.length)return['sk','Add at least one required skill.'];
+  if(j.desc.length<40)return['desc','Write a description of at least 40 characters.'];
+  if(!j.resp.length)return['resp','Add at least one responsibility.'];
+  if(!j.elig.length)return['elig','Add at least one eligibility criterion.'];
+  return null;
+}
+function publishJob(j){
+  const first=!j.pubd;j.status='published';if(first){j.pubd=1;j.ts=Date.now()}
+  wrJ();syncPub();
+  if(first)Object.values(ACC).filter(a=>a.role==='student').forEach(a=>addNote(a.email,'New opportunity: '+j.t+' at '+j.co+'.','#role-'+(BASE+j.seq),'new'+j.seq));
+  toast(first?'Role published. It is now on the opportunities page.':'Listing updated');renderAuth();
+}
+function saveJob(f,pub){
+  const j=readJob(f),er=validate(j,pub),box=$('#postErr');
+  if(er){box.textContent=er[1];const el=f.elements[er[0]];if(el)el.focus();return}
+  const seq=+f.elements.seq.value;let cur=seq&&JOBS.find(x=>x.seq===seq);
+  if(cur)Object.assign(cur,j);
+  else{const n=Math.max(+localStorage.getItem(JSQ)||0,0,...JOBS.map(x=>x.seq))+1;try{localStorage.setItem(JSQ,n)}catch(e){}cur=Object.assign(j,{seq:n,owner:UK,ts:Date.now(),status:'draft'});JOBS.unshift(cur)}
+  EDIT=null;
+  if(pub)publishJob(cur);else{cur.status='draft';wrJ();syncPub();toast('Draft saved')}
+  renderEmployer();
+}
+function scrub(id){try{Object.keys(localStorage).forEach(k=>{
+  if(/^fr-(saved|applied|rv):/.test(k)){const a=JSON.parse(localStorage.getItem(k)||'[]');if(a.includes(id))localStorage.setItem(k,JSON.stringify(a.filter(v=>v!==id)))}
+  else if(k.startsWith('fr-st:')){const o=JSON.parse(localStorage.getItem(k)||'{}');if(o[id]){delete o[id];localStorage.setItem(k,JSON.stringify(o))}}})}catch(e){}}
+document.body.insertAdjacentHTML('beforeend','<dialog class="pv" id="pv" aria-label="Listing preview"></dialog>');
+function showPv(j){
+  const sec=(h,b)=>b?`<section class="dsec"><h2>${h}</h2>${b}</section>`:'';
+  $('#pv').innerHTML=`<div class="pv-h"><span>Preview, not published</span><button type="button" class="btn ghost sm" data-j="closepv">Close</button></div><h1>${E(j.t||'Untitled role')}</h1><p class="cp-tag">${E(j.co)} · ${E(j.type)} · ${E(j.mode)} · ${E(j.loc)}</p><p class="ov">${E(j.pay||'Pay not set')} · Apply by ${E(j.deadline||'date not set')}</p>`
+  +sec('About the role',j.desc&&`<p class="ov">${E(j.desc)}</p>`)+sec('Responsibilities',j.resp.length&&ul(j.resp))+sec('Eligibility',j.elig.length&&ul(j.elig))+sec('Required skills',j.sk.length&&`<div class="tags big">${j.sk.map(t=>`<span>${E(t)}</span>`).join('')}</div>`)+sec('Benefits',j.ben.length&&ul(j.ben));
+  $('#pv').showModal();
+}
+$('#pv').addEventListener('click',e=>{if(e.target.closest('[data-j=closepv]')||e.target.id==='pv')$('#pv').close()});
+renderEmployer=function(){
+  loadEmp();JOBS=rdJ();
+  const a=acctOf(UK)||{name:'there',company:''},hr=new Date().getHours(),hi=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+  const mine=JOBS.filter(j=>j.owner===UK),co=CO.find(c=>c.n.toLowerCase()===(a.company||'').toLowerCase()),c2=s=>APL.filter(x=>x.s===s).length;
+  const opt=(arr,v)=>arr.map(t=>`<option${t===v?' selected':''}>${t}</option>`).join('');
+  const samples=UK===DEMO_E?D.filter(x=>x.co==='Paperplane'&&!x.cu):[];
+  const live=mine.filter(j=>j.status==='published').length+samples.length;
+  const stats=[['Live listings',live],['Applicants',APL.length],['Shortlisted',c2('Shortlisted')],['Interviews',c2('Interview')]];
+  const row=j=>`<div class="dr"><div class="dr-main"><span><b>${E(j.t)}</b><small>${E(j.type)}, ${E(j.loc)}, ${E(j.mode)}</small></span></div><div class="dr-mid"><span class="pill" data-s="${j.status==='published'?'Offer':'Under Review'}">${j.status==='published'?'Published':'Draft'}</span><small>${APL.filter(p=>p.jid===j.seq).length} applicants</small></div><div class="dr-act"><button class="btn ghost sm" type="button" data-j="prev" data-s="${j.seq}">Preview</button><button class="btn ghost sm" type="button" data-j="edit" data-s="${j.seq}">Edit</button>${j.status==='draft'?`<button class="btn sm" type="button" data-j="pub" data-s="${j.seq}">Publish</button>`:''}<button class="btn ghost sm" type="button" data-j="del" data-s="${j.seq}">Delete</button></div></div>`;
+  const sam=samples.map(x=>`<div class="dr compact"><div class="dr-main"><span><b>${E(x.role)}</b><small>${E(x.type)}, ${E(x.loc)}, ${E(x.mode)}</small></span></div><div class="dr-mid"><span class="smp">Sample listing</span></div><div class="dr-act"><a class="btn ghost sm" href="#role-${x.id}">View</a></div></div>`).join('');
+  const editing=EDIT==='new'?{}:EDIT?mine.find(j=>j.seq===EDIT):null;
+  const posts=(mine.length||samples.length?mine.map(row).join('')+sam:'<p class="empty2">No roles yet. Post your first role below.</p>')+`<details class="add" id="addJob"${editing?' open':''}><summary class="btn sm">${editing&&editing.seq?'Edit role':'Post a role'}</summary>${jobForm(editing||{})}</details>`;
+  const apl=APL.length?APL.map((x,i)=>`<div class="dr compact"><div class="dr-main"><span class="avatar">${nameIni(x.n)}</span><span><b>${E(x.n)}</b><small>${E(x.r)}, ${E(x.c)}</small>${x.email?`<small>${E(x.email)}${x.sk&&x.sk.length?' · '+E(x.sk.join(', ')):''}${x.resume?' · Resume on file':''}</small>`:''}</span></div><div class="dr-act"><select class="mini-sel" data-e="apl" data-i="${i}" aria-label="Status for ${E(x.n)}">${opt(STS,x.s)}</select></div></div>`).join(''):'<p class="empty2">Applicants will appear here once students apply to your roles.</p>';
+  $('#empBody').innerHTML=`<header class="dwelcome emp-h"><div><h1 id="empT" tabindex="-1">${hi}, ${E(a.name.split(' ')[0])}.</h1><p>${E(a.company||'Your company')} hiring dashboard.${co?` <a class="more" href="#company-${co.slug}">View public company profile →</a>`:''}</p></div><button class="btn ghost sm" type="button" data-a2="logout">Log out</button></header>
+<div class="dpan"><div class="stats4 solo">${stats.map(([l,n])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div></div>
+<div class="dgrid emp-g"><div class="s7">${pan('Job postings','',posts)}</div><div class="s5">${pan('Applicants','',apl)}</div></div>`;
+  if(editing){const t=$('#addJob input[name=t]');if(t)t.focus()}
+};
+$('#empBody').addEventListener('click',e=>{
+  const b=e.target.closest('[data-j]');if(!b)return;const k=b.dataset.j,s=+b.dataset.s,j=JOBS.find(x=>x.seq===s);
+  if(k==='edit'){EDIT=s;renderEmployer();$('#addJob').scrollIntoView({block:'start'})}
+  else if(k==='cancel'){EDIT=null;renderEmployer()}
+  else if(k==='prev'&&j)showPv(j);
+  else if(k==='preview')showPv(readJob(b.form));
+  else if(k==='pub'&&j){const er=validate(j,true);if(er){EDIT=s;renderEmployer();$('#postErr').textContent=er[1]}else{publishJob(j);renderEmployer()}}
+  else if(k==='del'&&j){
+    if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Confirm delete';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Delete'}},3000);return}
+    JOBS=JOBS.filter(x=>x.seq!==s);scrub(BASE+s);wrJ();syncPub();toast('Listing deleted');renderEmployer();
+  }
+});
+$('#empBody').addEventListener('submit',e=>{const f=e.target.closest('form[data-j=form]');if(!f)return;e.preventDefault();saveJob(f,!!e.submitter&&e.submitter.dataset.do==='publish')});
+/* employer status change -> student's tracker + notification */
+$('#empBody').addEventListener('change',e=>{
+  const t=e.target;if(!t.dataset||t.dataset.e!=='apl')return;const a=APL[+t.dataset.i];if(!a||!a.email)return;
+  if(a.s===t.value)return;
+  a.s=t.value;saveEmp();
+  try{const k='fr-st:'+a.email,o=JSON.parse(localStorage.getItem(k)||'{}'),id=BASE+a.jid;if(o[id]){o[id].s=a.s;o[id].h=Array.isArray(o[id].h)?o[id].h:[];o[id].h.push([a.s,0]);localStorage.setItem(k,JSON.stringify(o))}}catch(err){}
+  const c=(acctOf(UK)||{}).company||'the employer';
+  addNote(a.email,a.s==='Interview'?`Interview invitation: ${c} wants to interview you for ${a.r}.`:`Your application for ${a.r} at ${c} is now ${a.s}.`,'#dashboard-applications');
+});
+const yearNode=$('#copyrightYear');if(yearNode)yearNode.textContent=new Date().getFullYear();
+renderAuth();route();
+</script>
+</body>
+</html>

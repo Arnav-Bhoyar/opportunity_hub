@@ -1271,6 +1271,21 @@ let ACC=Object.assign({},DEMO_ACC);
 try{const r=localStorage.getItem('fr-accounts');if(r)ACC=Object.assign({},DEMO_ACC,JSON.parse(r))}catch(e){}
 const saveAcc=()=>{try{localStorage.setItem('fr-accounts',JSON.stringify(ACC))}catch(e){}};
 const acctOf=e=>ACC[(e||'').trim().toLowerCase()];
+/* Restore only a valid, known account session after accounts are loaded.
+   Older or partially written session records must never hide the public auth controls. */
+function validateStoredSession(){
+  if(!SESS || typeof SESS!=='object' || typeof SESS.email!=='string'){
+    SESS=null;UK='';try{localStorage.removeItem('fr-session')}catch(e){}return;
+  }
+  const email=SESS.email.trim().toLowerCase(),account=acctOf(email);
+  if(!account || !['student','employer'].includes(account.role)){
+    SESS=null;UK='';try{localStorage.removeItem('fr-session')}catch(e){}return;
+  }
+  SESS={email,role:account.role,name:account.name||SESS.name||'OpportunityHub user'};
+  UK=email;
+  try{localStorage.setItem('fr-session',JSON.stringify(SESS))}catch(e){}
+}
+validateStoredSession();
 const blankProfile=a=>({name:a.name,email:a.email,phone:'',city:'',edu:a.edu?[{deg:a.edu,col:a.col||'',yr:'',gpa:''}]:[],skills:[],exp:[],resume:null,links:{portfolio:'',github:'',linkedin:''}});
 const isStudent=()=>!!SESS&&SESS.role==='student';
 const isEmployer=()=>!!SESS&&SESS.role==='employer';
@@ -1784,9 +1799,10 @@ const wrN=(u,a)=>{try{localStorage.setItem(NK(u),JSON.stringify(a.slice(0,50)))}
 const addNote=(u,m,link,id)=>{if(!u)return;const a=rdN(u);if(!a)return;if(id&&a.some(n=>n.id===id))return;a.unshift({id:id||'n'+Date.now(),m,link:link||'',ts:Date.now(),r:false});wrN(u,a)};
 function seedNotes(){
   if(!SESS||rdN(UK))return;const h=36e5,t=Date.now();
+  const displayName=(SESS.name||'OpportunityHub user').split(/\s+/)[0];
   wrN(UK,UK===DEMO_S?[{id:'s1',m:'Your Backend Intern application moved to Interview.',link:'#dashboard-applications',ts:t-2*h,r:false},{id:'s2',m:'New opportunity: DevOps Intern at Paperplane.',link:'#role-16',ts:t-20*h,r:false},{id:'s3',m:'Welcome to OpportunityHub. Complete your profile to get better matches.',link:'#dashboard-profile',ts:t-72*h,r:true}]
    :UK===DEMO_E?[{id:'e1',m:'Sneha Iyer applied for Full Stack Developer.',link:'#employer',ts:t-3*h,r:false},{id:'e2',m:'Aditi Joshi viewed your Backend Intern listing again.',link:'#employer',ts:t-26*h,r:true}]
-   :[{id:'w',m:'Welcome to OpportunityHub, '+SESS.name.split(' ')[0]+'.',link:SESS.role==='employer'?'#employer':'#dashboard',ts:t,r:false}]);
+   :[{id:'w',m:'Welcome to OpportunityHub, '+displayName+'.',link:SESS.role==='employer'?'#employer':'#dashboard',ts:t,r:false}]);
   if(isStudent())SAVED.forEach(id=>{const x=D[id];if(x&&x.dl<=3)addNote(UK,x.role+' at '+x.co+' closes '+when(x.dl)+'.','#role-'+id,'dl'+id)});
 }
 const agoT=ts=>{const m=Math.round((Date.now()-ts)/6e4);return m<1?'Just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
@@ -1794,7 +1810,13 @@ function notePanel(){const a=rdN(UK)||[];return`<header><h2>Notifications</h2><b
 const BELL='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>';
 function bellHTML(){const u=(rdN(UK)||[]).filter(n=>!n.r).length;return`<div class="nwrap"><button class="bell" id="bellBtn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Notifications, ${u} unread">${BELL}${u?`<b>${u}</b>`:''}</button><div class="npanel" id="npanel" hidden></div></div>`}
 const _ra=renderAuth;
-renderAuth=function(){seedNotes();_ra();if(SESS){const lo=$('#auth .lo');if(lo)lo.insertAdjacentHTML('beforebegin',bellHTML())}};
+renderAuth=function(){
+  /* Notification data is optional; a damaged old notification record must not
+     prevent the login/dashboard/logout controls from rendering. */
+  try{if(SESS){if(!SESS.name)SESS.name=(acctOf(UK)||{}).name||'OpportunityHub user';seedNotes()}}catch(err){console.warn('OpportunityHub notifications could not be restored:',err)}
+  _ra();
+  if(SESS){const lo=$('#auth .lo');if(lo)lo.insertAdjacentHTML('beforebegin',bellHTML())}
+};
 document.addEventListener('click',e=>{
   const bb=e.target.closest('#bellBtn'),p=$('#npanel');
   if(bb){const o=p.hidden;p.innerHTML=notePanel();p.hidden=!o;bb.setAttribute('aria-expanded',o);return}
